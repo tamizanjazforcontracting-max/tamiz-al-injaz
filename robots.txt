@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tamizanjazforcontracting-max.github.io/tamiz-al-injaz/sitemap.xml
