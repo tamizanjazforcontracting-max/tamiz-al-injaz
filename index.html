@@ -196,6 +196,41 @@
   .num{font-weight:900;font-variant-numeric:tabular-nums}
   p{font-weight:400}
   .sub,.card p,.pillar p{font-weight:500}
+
+  /* Consistent numbers + mobile layout */
+  .num{white-space:nowrap;unicode-bidi:isolate;letter-spacing:.5px}
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    header{padding:22px 0 96px}
+    .topbar{flex-direction:column;justify-content:center;text-align:center;gap:14px}
+    .brand{flex-direction:column;text-align:center;gap:10px}
+    .brand .logo-card img{height:72px}
+    .brand .name{font-size:1.12rem}
+    .brand .tag{font-size:.9rem}
+    .social{justify-content:center}
+    .social a{width:44px;height:44px}
+    .hero{padding:30px 0 4px}
+    .flag .cloth{width:132px;height:88px}
+    .flag .pole{height:104px}
+    h1{font-size:1.78rem;line-height:1.45}
+    .hero p{font-size:1rem}
+    .actions{flex-direction:column;align-items:stretch}
+    .actions .btn{justify-content:center;width:100%}
+    .pillars{grid-template-columns:1fr;margin-top:-58px;gap:16px}
+    .pillar{padding:22px}
+    .pillar h2{font-size:1.32rem}
+    section{padding:42px 0 4px}
+    .sec-title{font-size:1.5rem}
+    .grid,.info{grid-template-columns:1fr;gap:14px}
+    .card{padding:20px}
+    .contact-card{padding:22px 16px}
+    .num{font-size:1.38rem;gap:8px;padding:6px 8px}
+    .num svg{width:24px;height:24px;flex:none}
+    .contact-card .actions{flex-direction:row}
+    .contact-card .btn{flex:1;width:auto;padding:11px 8px}
+    .social-row{flex-direction:column;text-align:center;padding:18px}
+    footer{padding:28px 0}
+  }
 </style>
 </head>
 <body>
