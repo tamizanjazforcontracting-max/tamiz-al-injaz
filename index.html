@@ -74,91 +74,183 @@
 </script>
 <style>
   :root{
-    --navy:#0e2a47; --navy-2:#123a63; --teal:#12808a; --teal-soft:#e6f3f4;
-    --gold:#c9a24b; --bg:#f7f5f0; --card:#ffffff; --text:#1d2b3a; --muted:#5b6b7a;
-    --line:#e3ded2; --radius:18px;
+    --teal:#065f5b; --emerald:#0ea47a; --sky:#0ea5c6; --gold:#f2b33d; --coral:#ff7a59;
+    --ink:#14313d; --muted:#5d7280; --bg:#fff8ef; --card:#fff; --line:#f0e2cb; --wa:#22b358;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.8;
+    background:
+      radial-gradient(700px 380px at 110% -60px,rgba(242,179,61,.35),transparent 60%),
+      radial-gradient(760px 420px at -10% 340px,rgba(14,165,198,.20),transparent 60%),
+      radial-gradient(640px 380px at 105% 980px,rgba(255,122,89,.18),transparent 60%),
+      var(--bg)}
   a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  header{background:linear-gradient(135deg,var(--navy),var(--navy-2) 60%,var(--teal));color:#fff;padding:56px 0 64px}
-  .brand{display:flex;align-items:center;gap:16px}
-  .brand img{width:64px;height:64px;background:#fff;border-radius:14px;padding:6px}
-  .brand .name{font-size:1.25rem;font-weight:700}
-  .brand .tag{color:#cfe3ea;font-size:.95rem}
-  h1{font-size:2.4rem;line-height:1.35;margin:38px 0 12px}
-  .hero p{max-width:680px;color:#dcebf1;font-size:1.1rem;margin:0 0 28px}
-  .actions{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(14,42,71,.25)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{position:relative;overflow:hidden;color:#fff;padding:34px 0 120px;
+    background:linear-gradient(120deg,#043f4a 0%,var(--teal) 38%,var(--emerald) 72%,var(--sky) 115%)}
+  header::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(520px 300px at 88% 0%,rgba(242,179,61,.55),transparent 62%),
+               radial-gradient(460px 300px at 4% 20%,rgba(255,122,89,.40),transparent 62%)}
+  .topbar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:62px;height:62px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .brand .name{font-size:1.22rem;font-weight:800}
+  .brand .tag{color:#d7f3e8;font-size:.95rem}
+  .social{display:flex;gap:10px;flex-wrap:wrap}
+  .social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+    box-shadow:0 8px 18px rgba(0,0,0,.22);transition:transform .18s ease,box-shadow .18s ease}
+  .social a:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(0,0,0,.28)}
+  .social a:active{transform:translateY(0)}
+  .social svg{width:23px;height:23px;fill:currentColor}
+  .soc-fb{background:linear-gradient(145deg,#1877f2,#0d4fa8)}
+  .soc-ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+  .soc-x{background:linear-gradient(145deg,#2b2b2b,#000)}
+  .soc-tt{background:linear-gradient(145deg,#25f4ee,#161823 55%,#fe2c55)}
+  .hero{position:relative;text-align:center;padding:54px 0 8px}
+  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
+    padding:5px 18px;border-radius:999px;font-weight:700;color:#fff7e0}
+  h1{font-size:2.7rem;line-height:1.35;margin:20px 0 12px}
+  h1 .hl{color:var(--gold)}
+  .hero p{max-width:720px;margin:0 auto 30px;color:#e4f6ef;font-size:1.13rem}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 28px;border-radius:999px;font-weight:800;
+    text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(4,63,74,.32)}
   .btn:active{transform:translateY(0)}
-  .btn-gold{background:var(--gold);color:#231a05}
-  .btn-outline{border:2px solid rgba(255,255,255,.65);color:#fff}
-  .btn-teal{background:var(--teal);color:#fff}
-  .btn-light{background:var(--teal-soft);color:var(--navy)}
-  section{padding:52px 0 8px}
-  h2{font-size:1.7rem;margin:0 0 6px;color:var(--navy)}
+  .btn svg{width:21px;height:21px;fill:currentColor}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-gold{background:linear-gradient(145deg,#ffc95e,var(--gold));color:#3a2703}
+  .btn-ghost{border:2px solid rgba(255,255,255,.7);color:#fff}
+  .skyline{position:absolute;bottom:-2px;right:0;left:0;width:100%;height:104px;display:block}
+  .pillars{position:relative;z-index:2;margin-top:-72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .pillar{border-radius:24px;padding:28px;color:#fff;box-shadow:0 22px 44px rgba(20,49,61,.22);
+    transition:transform .18s ease,box-shadow .18s ease}
+  .pillar:hover{transform:translateY(-4px);box-shadow:0 28px 52px rgba(20,49,61,.28)}
+  .pillar.build{background:linear-gradient(140deg,#0b6e63,#0ea47a 60%,#35c48d)}
+  .pillar.estate{background:linear-gradient(140deg,#b45309,#f08c1e 52%,var(--gold))}
+  .pillar .ic{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.22);display:grid;place-items:center;margin-bottom:14px}
+  .pillar .ic svg{width:32px;height:32px;fill:#fff}
+  .pillar h2{margin:0 0 6px;font-size:1.5rem;color:#fff}
+  .pillar p{margin:0 0 18px;color:rgba(255,255,255,.92)}
+  .pillar .btn{background:#fff;color:var(--teal)}
+  .pillar.estate .btn{color:#9a4a08}
+  section{padding:56px 0 6px}
+  .sec-title{font-size:1.85rem;margin:0 0 4px;color:var(--teal)}
+  .sec-title .dot{color:var(--coral)}
   .sub{color:var(--muted);margin:0 0 26px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .18s ease,box-shadow .18s ease}
-  .card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(14,42,71,.10)}
-  .card h3{margin:0 0 8px;font-size:1.15rem;color:var(--navy)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;
+    box-shadow:0 10px 26px rgba(20,49,61,.06);transition:transform .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 38px rgba(20,49,61,.13)}
+  .card .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+  .card .ic svg{width:29px;height:29px;fill:#fff}
+  .ic-teal{background:linear-gradient(145deg,var(--teal),var(--emerald))}
+  .ic-sky{background:linear-gradient(145deg,#0284c7,var(--sky))}
+  .ic-coral{background:linear-gradient(145deg,#f4573a,var(--coral))}
+  .ic-gold{background:linear-gradient(145deg,#d97706,var(--gold))}
+  .card h3{margin:0 0 8px;font-size:1.16rem;color:var(--ink)}
   .card p{margin:0;color:var(--muted)}
-  .contact-card .num{font-size:1.35rem;font-weight:800;direction:ltr;text-align:right;color:var(--navy);letter-spacing:.5px}
-  .contact-card .actions{margin-top:16px}
-  .contact-card .btn{padding:9px 20px;font-size:.95rem}
+  .contact-card{text-align:center;border-top:6px solid var(--emerald)}
+  .contact-card.estate{border-top-color:var(--gold)}
+  .contact-card .kind{font-weight:800;color:var(--teal);font-size:1.08rem}
+  .contact-card.estate .kind{color:#b45309}
+  .num{display:inline-flex;align-items:center;gap:10px;direction:ltr;font-size:1.55rem;font-weight:900;
+    color:var(--ink);text-decoration:none;margin:10px 0 2px;padding:6px 14px;border-radius:14px;
+    transition:background .18s ease,color .18s ease}
+  .num svg{width:27px;height:27px;fill:var(--wa)}
+  .num:hover{background:#e7f8ec;color:#0c7a3d}
+  .hint{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+  .contact-card .actions{gap:10px}
+  .contact-card .btn{padding:10px 22px;font-size:.98rem}
+  .btn-call{background:#eef6f7;color:var(--teal);border:2px solid #cfe7e4}
   .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-  .info .card p{color:var(--text)}
-  .social{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .social a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 20px;text-decoration:none;font-weight:600;transition:transform .18s ease,box-shadow .18s ease}
-  .social a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(14,42,71,.12)}
-  footer{margin-top:56px;background:var(--navy);color:#cfe3ea;padding:30px 0;text-align:center}
-  footer .name{color:#fff;font-weight:700}
-  @media (max-width:640px){h1{font-size:1.8rem}header{padding:40px 0 48px}}
+  .info .card p{color:var(--ink)}
+  .social-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px;background:#fff;
+    border:1px solid var(--line);border-radius:22px;padding:20px 24px;box-shadow:0 10px 26px rgba(20,49,61,.06)}
+  .social-row .lbl{font-weight:800;color:var(--teal);font-size:1.05rem}
+  footer{margin-top:60px;color:#d7f3e8;padding:34px 0;text-align:center;
+    background:linear-gradient(120deg,#043f4a,var(--teal) 60%,#0b7a63)}
+  footer .name{color:#fff;font-weight:800;font-size:1.1rem}
+  footer .social{justify-content:center;margin-top:16px}
+  @media (max-width:640px){h1{font-size:1.95rem}.hero{padding-top:38px}header{padding-bottom:104px}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="brand">
-      <img src="logo.svg" alt="شعار تميز الإنجاز للمقاولات والعقارات" />
-      <div>
-        <div class="name">تميز الإنجاز للمقاولات والعقارات</div>
-        <div class="tag">الأحساء – حي المحاسن الثاني</div>
+    <div class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="شعار تميز الإنجاز للمقاولات والعقارات" />
+        <div>
+          <div class="name">تميز الإنجاز للمقاولات والعقارات</div>
+          <div class="tag">الأحساء – حي المحاسن الثاني</div>
+        </div>
       </div>
+      <nav class="social" aria-label="حسابات التواصل الاجتماعي">
+        <a class="soc-fb" href="https://www.facebook.com/profile.php?id=61585707561592" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3z"/></svg></a>
+        <a class="soc-ig" href="https://www.instagram.com/tmyzalanjaz" target="_blank" rel="noopener" aria-label="إنستجرام" title="إنستجرام"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+        <a class="soc-x" href="https://x.com/tmyzalanjaz" target="_blank" rel="noopener" aria-label="إكس" title="إكس"><svg viewBox="0 0 24 24"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.3 21H1l7.8-8.9L1.8 3h6.9l4.7 5.7L17.7 3zm-1.2 16h1.9L7.1 4.9H5.1L16.5 19z"/></svg></a>
+        <a class="soc-tt" href="https://www.tiktok.com/@tamizanjazforcontracting" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.9v3c-1.6 0-3-.5-4.1-1.3v6.6c0 3.5-2.5 5.8-5.7 5.8A5.6 5.6 0 1 1 5.3 15c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.8 2.4c1.5 0 2.6-1.1 2.6-2.9V3h5.9z"/></svg></a>
+      </nav>
     </div>
     <div class="hero">
-      <h1>نبني بثقة… وننجز بتميّز</h1>
-      <p>مؤسسة سعودية تعمل في المقاولات العامة والتشطيبات والترميم والصيانة، وفي الخدمات العقارية والإيجارات، بالأحساء والمنطقة الشرقية.</p>
+      <span class="badge">مقاولات • عقارات • إيجارات – الأحساء</span>
+      <h1>نبني بثقة… وننجز <span class="hl">بتميّز</span></h1>
+      <p>من البناء والتشطيب إلى العقارات والإيجارات، فريق واحد يتابع طلبك من أول مكالمة حتى التسليم.</p>
       <div class="actions">
-        <a class="btn btn-gold" href="https://wa.me/966591230668" target="_blank" rel="noopener">راسلنا واتساب – مقاولات</a>
-        <a class="btn btn-outline" href="#contact">كل أرقام التواصل</a>
+        <a class="btn btn-wa" href="https://wa.me/966581138888?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AA%D9%85%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg> واتساب العقارات والإيجارات</a>
+        <a class="btn btn-gold" href="#contact">كل أرقام التواصل</a>
       </div>
     </div>
   </div>
+  <svg class="skyline" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="rgba(4,63,74,.55)" d="M0 120V70h70V38h54v32h44V22h64v48h52V46h58v24h46V30h66v40h50V54h60V26h62v44h48V42h58v28h44V18h68v52h52V48h60v22h46V34h64v36h52V52h58V24h62v46h50V44h56v26h48V32h66v38h54v50z"/>
+    <g fill="#ffd97a">
+      <rect x="86" y="50" width="9" height="12"/><rect x="104" y="50" width="9" height="12"/><rect x="196" y="36" width="9" height="12"/><rect x="214" y="54" width="9" height="12"/><rect x="330" y="58" width="9" height="12"/><rect x="468" y="44" width="9" height="12"/><rect x="486" y="62" width="9" height="12"/><rect x="606" y="40" width="9" height="12"/><rect x="742" y="56" width="9" height="12"/><rect x="872" y="32" width="9" height="12"/><rect x="890" y="52" width="9" height="12"/><rect x="1018" y="60" width="9" height="12"/><rect x="1150" y="38" width="9" height="12"/><rect x="1286" y="54" width="9" height="12"/><rect x="1396" y="46" width="9" height="12"/>
+    </g>
+    <path fill="#fff8ef" d="M0 120v-16c180-14 360-20 540-12s360 22 540 14 270-16 360-10v24z"/>
+  </svg>
 </header>
 
 <main class="wrap">
+  <div class="pillars">
+    <article class="pillar build">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16h4v2H2v-2h2zm4-14v3h3V7H8zm0 5v3h3v-3H8zm5-5v3h-1V7h1zm0 5v3h-1v-3h1zM9 21v-3h2v3H9z"/></svg></div>
+      <h2>المقاولات والتشطيبات</h2>
+      <p>بناء وتشطيب وترميم وصيانة للمباني السكنية والتجارية، بمتابعة مباشرة حتى التسليم.</p>
+      <a class="btn" href="https://wa.me/966591230668?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AA%D9%85%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8%D8%A7%D8%AA." target="_blank" rel="noopener">اطلب دراسة أو معاينة</a>
+    </article>
+    <article class="pillar estate">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12.7 2a7.3 7.3 0 0 0-7.2 8.5L2 14v4h4v4h4v-4h4v-4h-2.6l1.9-1.9A7.3 7.3 0 1 0 12.7 2zm2.8 7.3a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8z"/></svg></div>
+      <h2>العقارات والإيجارات</h2>
+      <p>خدمات عقارية ومتابعة إيجارات للوحدات السكنية والتجارية بالأحساء والمنطقة الشرقية.</p>
+      <a class="btn" href="https://wa.me/966581138888?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AA%D9%85%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA." target="_blank" rel="noopener">استفسر عن الإيجارات</a>
+    </article>
+  </div>
+
   <section id="services">
-    <h2>خدماتنا</h2>
+    <h2 class="sec-title">خدماتنا<span class="dot">.</span></h2>
     <p class="sub">أعمال مقاولات وعقارات بمتابعة مباشرة من المؤسسة.</p>
     <div class="grid">
       <article class="card">
+        <div class="ic ic-teal"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16h4v2H2v-2h2zm4-14v3h3V7H8zm0 5v3h3v-3H8zm5-5v3h-1V7h1zm0 5v3h-1v-3h1zM9 21v-3h2v3H9z"/></svg></div>
         <h3>المقاولات العامة والإنشاءات</h3>
         <p>تنفيذ أعمال البناء والإنشاء للمباني السكنية والتجارية وفق المخططات والمواصفات المعتمدة.</p>
       </article>
       <article class="card">
+        <div class="ic ic-coral"><svg viewBox="0 0 24 24"><path d="M21 3l-9.5 9.5a2.1 2.1 0 0 0 3 3L24 6l-3-3zM5.6 12.4 3 21l8.6-2.6a5 5 0 0 0-6-6z" transform="scale(.92)"/></svg></div>
         <h3>التشطيبات والترميم</h3>
         <p>تشطيب المحلات والوحدات السكنية والتجارية، وأعمال الترميم والتأهيل للمباني القائمة.</p>
       </article>
       <article class="card">
+        <div class="ic ic-sky"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1 .1-1.4z"/></svg></div>
         <h3>السباكة والكهرباء والصيانة</h3>
         <p>أعمال السباكة والكهرباء وأعمال الصيانة العامة للمباني والمنشآت.</p>
       </article>
       <article class="card">
+        <div class="ic ic-gold"><svg viewBox="0 0 24 24"><path d="M12 3l10 9h-3v9h-5v-6h-4v6H5v-9H2L12 3z"/></svg></div>
         <h3>العقارات والإيجارات</h3>
         <p>خدمات عقارية ومتابعة الإيجارات للوحدات السكنية والتجارية.</p>
       </article>
@@ -166,59 +258,68 @@
   </section>
 
   <section id="contact">
-    <h2>تواصل معنا</h2>
-    <p class="sub">اختر الرقم بحسب نوع الاستفسار، اتصالًا أو واتساب.</p>
+    <h2 class="sec-title">تواصل معنا<span class="dot">.</span></h2>
+    <p class="sub">اضغط على الرقم نفسه للمراسلة على واتساب، أو استخدم زر الاتصال.</p>
     <div class="grid">
       <article class="card contact-card">
-        <h3>المقاولات والإنشاءات</h3>
-        <div class="num">059 123 0668</div>
+        <div class="kind">المقاولات والإنشاءات</div>
+        <a class="num" href="https://wa.me/966591230668?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AA%D9%85%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8%D8%A7%D8%AA." target="_blank" rel="noopener" aria-label="مراسلة واتساب المقاولات 0591230668"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>059 123 0668</a>
+        <p class="hint">اضغط الرقم للمراسلة واتساب</p>
         <div class="actions">
-          <a class="btn btn-teal" href="tel:+966591230668">اتصال</a>
-          <a class="btn btn-light" href="https://wa.me/966591230668" target="_blank" rel="noopener">واتساب</a>
+          <a class="btn btn-wa" href="https://wa.me/966591230668?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AA%D9%85%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8%D8%A7%D8%AA." target="_blank" rel="noopener">واتساب</a>
+          <a class="btn btn-call" href="tel:+966591230668">اتصال</a>
         </div>
       </article>
-      <article class="card contact-card">
-        <h3>العقارات والإيجارات</h3>
-        <div class="num">055 900 0523</div>
+      <article class="card contact-card estate">
+        <div class="kind">العقارات والإيجارات</div>
+        <a class="num" href="https://wa.me/966559000523?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AA%D9%85%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA." target="_blank" rel="noopener" aria-label="مراسلة واتساب العقارات 0559000523"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>055 900 0523</a>
+        <p class="hint">اضغط الرقم للمراسلة واتساب</p>
         <div class="actions">
-          <a class="btn btn-teal" href="tel:+966559000523">اتصال</a>
-          <a class="btn btn-light" href="https://wa.me/966559000523" target="_blank" rel="noopener">واتساب</a>
+          <a class="btn btn-wa" href="https://wa.me/966559000523?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AA%D9%85%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA." target="_blank" rel="noopener">واتساب</a>
+          <a class="btn btn-call" href="tel:+966559000523">اتصال</a>
         </div>
       </article>
-      <article class="card contact-card">
-        <h3>العقارات والإيجارات</h3>
-        <div class="num">058 113 8888</div>
+      <article class="card contact-card estate">
+        <div class="kind">العقارات والإيجارات</div>
+        <a class="num" href="https://wa.me/966581138888?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AA%D9%85%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA." target="_blank" rel="noopener" aria-label="مراسلة واتساب العقارات 0581138888"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>058 113 8888</a>
+        <p class="hint">اضغط الرقم للمراسلة واتساب</p>
         <div class="actions">
-          <a class="btn btn-teal" href="tel:+966581138888">اتصال</a>
-          <a class="btn btn-light" href="https://wa.me/966581138888" target="_blank" rel="noopener">واتساب</a>
+          <a class="btn btn-wa" href="https://wa.me/966581138888?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AA%D9%85%D9%8A%D8%B2%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA." target="_blank" rel="noopener">واتساب</a>
+          <a class="btn btn-call" href="tel:+966581138888">اتصال</a>
         </div>
       </article>
     </div>
   </section>
 
   <section id="info">
-    <h2>العنوان وأوقات العمل</h2>
+    <h2 class="sec-title">العنوان وأوقات العمل<span class="dot">.</span></h2>
     <p class="sub">يسعدنا استقبالكم في مقر المؤسسة أو عبر وسائل التواصل.</p>
     <div class="info">
       <article class="card">
+        <div class="ic ic-coral"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
         <h3>العنوان</h3>
         <p>المملكة العربية السعودية – الأحساء، حي المحاسن الثاني</p>
         <p><a href="https://share.google/AxF0I1D9Qg2uLkEwV" target="_blank" rel="noopener">الموقع على خرائط جوجل</a></p>
       </article>
       <article class="card">
+        <div class="ic ic-sky"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6l4.2 2.5-.8 1.3L11 13.5V7h2v5.6z"/></svg></div>
         <h3>أوقات العمل</h3>
         <p>السبت – الخميس:<br />9:00 صباحًا – 12:00 ظهرًا<br />4:00 – 9:00 مساءً<br />الجمعة: إجازة</p>
       </article>
       <article class="card">
+        <div class="ic ic-gold"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm10 7.4L4.2 6h15.6L12 12.4z"/></svg></div>
         <h3>البريد الإلكتروني</h3>
         <p><a href="mailto:info@tazco.org">info@tazco.org</a></p>
       </article>
     </div>
-    <div class="social" aria-label="حسابات التواصل الاجتماعي">
-      <a href="https://www.facebook.com/profile.php?id=61585707561592" target="_blank" rel="noopener">فيسبوك</a>
-      <a href="https://www.instagram.com/tmyzalanjaz" target="_blank" rel="noopener">إنستجرام</a>
-      <a href="https://x.com/tmyzalanjaz" target="_blank" rel="noopener">إكس</a>
-      <a href="https://www.tiktok.com/@tamizanjazforcontracting" target="_blank" rel="noopener">تيك توك</a>
+    <div class="social-row">
+      <span class="lbl">تابعنا على مواقع التواصل</span>
+      <nav class="social" aria-label="حسابات التواصل الاجتماعي">
+        <a class="soc-fb" href="https://www.facebook.com/profile.php?id=61585707561592" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3z"/></svg></a>
+        <a class="soc-ig" href="https://www.instagram.com/tmyzalanjaz" target="_blank" rel="noopener" aria-label="إنستجرام" title="إنستجرام"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+        <a class="soc-x" href="https://x.com/tmyzalanjaz" target="_blank" rel="noopener" aria-label="إكس" title="إكس"><svg viewBox="0 0 24 24"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.3 21H1l7.8-8.9L1.8 3h6.9l4.7 5.7L17.7 3zm-1.2 16h1.9L7.1 4.9H5.1L16.5 19z"/></svg></a>
+        <a class="soc-tt" href="https://www.tiktok.com/@tamizanjazforcontracting" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.9v3c-1.6 0-3-.5-4.1-1.3v6.6c0 3.5-2.5 5.8-5.7 5.8A5.6 5.6 0 1 1 5.3 15c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.8 2.4c1.5 0 2.6-1.1 2.6-2.9V3h5.9z"/></svg></a>
+      </nav>
     </div>
   </section>
 </main>
@@ -227,6 +328,12 @@
   <div class="wrap">
     <div class="name">مؤسسة تميز الإنجاز للمقاولات والعقارات</div>
     <div>الأحساء – حي المحاسن الثاني</div>
+    <nav class="social" aria-label="حسابات التواصل الاجتماعي">
+      <a class="soc-fb" href="https://www.facebook.com/profile.php?id=61585707561592" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3z"/></svg></a>
+      <a class="soc-ig" href="https://www.instagram.com/tmyzalanjaz" target="_blank" rel="noopener" aria-label="إنستجرام" title="إنستجرام"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      <a class="soc-x" href="https://x.com/tmyzalanjaz" target="_blank" rel="noopener" aria-label="إكس" title="إكس"><svg viewBox="0 0 24 24"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.3 21H1l7.8-8.9L1.8 3h6.9l4.7 5.7L17.7 3zm-1.2 16h1.9L7.1 4.9H5.1L16.5 19z"/></svg></a>
+      <a class="soc-tt" href="https://www.tiktok.com/@tamizanjazforcontracting" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.9v3c-1.6 0-3-.5-4.1-1.3v6.6c0 3.5-2.5 5.8-5.7 5.8A5.6 5.6 0 1 1 5.3 15c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.8 2.4c1.5 0 2.6-1.1 2.6-2.9V3h5.9z"/></svg></a>
+    </nav>
   </div>
 </footer>
 </body>
