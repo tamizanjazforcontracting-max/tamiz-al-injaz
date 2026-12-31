@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>إدارة الشقق | مؤسسة تميز الإنجاز للمقاولات والعقارات</title>
+<title>إدارة العروض العقارية | مؤسسة تميز الإنجاز للمقاولات والعقارات</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" type="image/svg+xml" href="../logo.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,9 +44,9 @@ footer{text-align:center;color:var(--muted);padding:20px}
 </head>
 <body>
 <header>
-  <a href="./">🏠 جميع الشقق المتاحة للإيجار</a>
-  <h1>🔐 إدارة الشقق</h1>
-  <p>أي إضافة أو تعديل أو حذف أو «تم التأجير» يظهر على الموقع فورًا لكل الزوار.</p>
+  <a href="./">🏠 جميع العقارات المتاحة للإيجار والبيع</a>
+  <h1>🔐 إدارة العروض العقارية</h1>
+  <p>أي إضافة أو تعديل أو حذف أو «تم التأجير/تم البيع» يظهر على الموقع فورًا لكل الزوار.</p>
 </header>
 
 <main class="wrap">
@@ -71,12 +71,12 @@ footer{text-align:center;color:var(--muted);padding:20px}
   <div id="adminArea" hidden>
     <section class="box">
       <h2>👋 مرحبًا <span id="who"></span></h2>
-      <a class="btn" href="./" target="_blank" rel="noopener">فتح صفحة الشقق العامة</a>
+      <a class="btn" href="./" target="_blank" rel="noopener">فتح صفحة العقارات العامة</a>
       <button class="btn" id="exportBtn" type="button">⬇️ تصدير Excel</button>
       <button class="btn" id="logoutBtn" type="button">تسجيل الخروج</button>
       <div id="mustChange" class="note" hidden style="margin-top:12px">🔑 دي أول مرة تدخل بكلمة مرور مؤقتة. غيّرها دلوقتي من قسم «كلمة مروري» تحت، واختار كلمة يعرفها أنت بس.</div>
       <div class="note" style="margin-top:12px">
-        الفرق مهم: <b>«تم التأجير»</b> يخفي الشقة من الموقع ويبقيها هنا لإعادة إظهارها لو فضيت.
+        الفرق مهم: <b>«تم التأجير»</b> للإيجار و<b>«تم البيع»</b> للبيع يخفيان العرض من الموقع ويبقيانه هنا لإعادة إظهاره.
         <b>«حذف (للأرشيف)»</b> ينقلها لقسم الأرشيف تحت، تختفي من الموقع فورًا وبياناتها وصورتها وفيديوها محفوظة، وتقدر <b>تسترجعها</b> لو الحذف كان بالخطأ.
         <b>«حذف نهائي»</b> موجود في الأرشيف فقط، وهو اللي يمسح فعليًا من قاعدة البيانات والتخزين ولا يمكن التراجع عنه.
       </div>
@@ -84,7 +84,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
 
     <section class="box" id="usersBox" hidden>
       <h2>👥 المسوقون</h2>
-      <p>اعمل حسابًا لصالح وحسابًا لطلال، وادّي كل واحد اسم المستخدم وكلمة المرور المؤقتة بنفسك (واتساب أو مكالمة)، وكل واحد هيغيّر كلمة مروره أول دخول. المسوق يقدر يضيف ويعدّل ويعلّم «تم التأجير» ويخفي ويظهر ويرفع صور وفيديو وإكسل ويصدّر Excel ويحذف نهائيًا، لكن إدارة المستخدمين وسجل النشاط للمالك فقط.</p>
+      <p>اعمل حسابًا لصالح وحسابًا لطلال، وادّي كل واحد اسم المستخدم وكلمة المرور المؤقتة بنفسك (واتساب أو مكالمة)، وكل واحد هيغيّر كلمة مروره أول دخول. المسوق يقدر يضيف ويعدّل (إيجار وبيع: شقق وفلل وغيرها) ويعلّم «تم التأجير/تم البيع» ويخفي ويظهر ويرفع صور وفيديو وإكسل ويصدّر Excel ويحذف نهائيًا، لكن إدارة المستخدمين وسجل النشاط للمالك فقط.</p>
       <form id="userForm">
         <div class="grid2">
           <div><label for="uName">اسم المسوق</label><input id="uName" required placeholder="صالح عايد الدوسري" /></div>
@@ -111,14 +111,18 @@ footer{text-align:center;color:var(--muted);padding:20px}
     </section>
 
     <section class="box">
-      <h2 id="formTitle">➕ إضافة شقة جديدة</h2>
+      <h2 id="formTitle">➕ إضافة عرض جديد</h2>
       <form id="aptForm">
         <input type="hidden" id="fId" />
         <div class="grid2">
-          <div><label for="fCode">كود الشقة</label><input id="fCode" placeholder="مثال: 101" /></div>
-          <div><label for="fTitle">العنوان *</label><input id="fTitle" required placeholder="شقة عوائل في حي المحاسن" /></div>
+          <div><label for="fOfferType">نوع العرض</label><select id="fOfferType"><option>إيجار</option><option>بيع</option></select></div>
+          <div><label for="fPropertyType">نوع العقار</label><select id="fPropertyType"><option>شقة</option><option>فيلا</option><option>دوبلكس</option><option>دور</option><option>محل تجاري</option><option>مكتب</option><option>أرض</option><option>استراحة</option><option>أخرى</option></select></div>
+          <div><label for="fCode">كود العرض</label><input id="fCode" placeholder="مثال: 101" /></div>
+          <div><label for="fTitle">العنوان *</label><input id="fTitle" required placeholder="شقة عوائل / فيلا للبيع في حي المحاسن" /></div>
           <div><label for="fDistrict">الحي</label><input id="fDistrict" placeholder="المحاسن" /></div>
           <div><label for="fType">نوع السكن</label><select id="fType"><option>عوائل</option><option>عزاب</option></select></div>
+          <div><label for="fArea">المساحة (م²)</label><input id="fArea" type="number" min="0" step="any" placeholder="مثال: 300" /></div>
+          <div><label for="fFrontage">واجهة / شارع</label><input id="fFrontage" placeholder="مثال: شمالية على شارع 20" /></div>
           <div><label for="fRooms">غرف</label><input id="fRooms" type="number" min="0" /></div>
           <div><label for="fHalls">صالات</label><input id="fHalls" type="number" min="0" /></div>
           <div><label for="fBaths">حمامات</label><input id="fBaths" type="number" min="0" /></div>
@@ -127,17 +131,17 @@ footer{text-align:center;color:var(--muted);padding:20px}
           <div><label for="fElevator">مصعد</label><select id="fElevator"><option value="">غير محدد</option><option value="1">يوجد</option><option value="0">بدون</option></select></div>
           <div><label for="fFurnished">مفروشة</label><select id="fFurnished"><option value="">غير محدد</option><option value="1">مفروشة</option><option value="0">غير مفروشة</option></select></div>
           <div><label for="fPrice">السعر (ريال)</label><input id="fPrice" type="number" min="0" /></div>
-          <div><label for="fPeriod">الفترة</label><select id="fPeriod"><option>سنوي</option><option>شهري</option></select></div>
+          <div><label for="fPeriod">الفترة / نوع السعر</label><select id="fPeriod"><option>سنوي</option><option>شهري</option><option>إجمالي</option></select></div>
           <div><label for="fDate">تاريخ الإضافة</label><input id="fDate" type="date" /></div>
         </div>
 
-        <label for="photoFile">📷 صورة الشقة من الهاتف (كاميرا أو معرض)</label>
+        <label for="photoFile">📷 صورة العقار من الهاتف (كاميرا أو معرض)</label>
         <input id="photoFile" type="file" accept="image/*" />
         <img id="photoPreview" alt="" style="max-width:100%;max-height:220px;border-radius:12px;display:none;margin-top:8px" />
         <label for="fPhoto">أو رابط صورة بديل</label>
         <input id="fPhoto" placeholder="https://..." />
 
-        <label for="videoFile">🎥 رفع فيديو الشقة من الهاتف (كاميرا أو معرض) — الحد الأقصى 20 ميجابايت، الفيديو القصير المضغوط هو المناسب</label>
+        <label for="videoFile">🎥 رفع فيديو العقار من الهاتف (كاميرا أو معرض) — الحد الأقصى 20 ميجابايت، الفيديو القصير المضغوط هو المناسب</label>
         <input id="videoFile" type="file" accept="video/*" />
         <progress id="videoProgress" value="0" max="100" hidden></progress>
         <p id="videoStatus" style="font-weight:700"></p>
@@ -150,7 +154,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
         <textarea id="fDetails" rows="3"></textarea>
         <div class="grid2">
           <div><label for="fVisible">الظهور على الموقع</label><select id="fVisible"><option value="1">ظاهرة</option><option value="0">مخفية</option></select></div>
-          <div><label for="fRented">حالة التأجير</label><select id="fRented"><option value="0">متاحة</option><option value="1">تم التأجير</option></select></div>
+          <div><label for="fRented">حالة العرض</label><select id="fRented"><option value="0">متاح</option><option value="1" id="fRentedClosed">تم التأجير</option></select></div>
         </div>
         <p>
           <button class="btn wa" type="submit" id="saveBtn">💾 حفظ ونشر فورًا</button>
@@ -160,11 +164,11 @@ footer{text-align:center;color:var(--muted);padding:20px}
     </section>
 
     <section class="box">
-      <h2>📊 رفع بيانات الشقق بإكسل (ينشر فورًا)</h2>
+      <h2>📊 رفع بيانات العروض بإكسل (ينشر فورًا)</h2>
       <ol>
-        <li>نزّل قالب الإكسل وعبّيه (احذف صف المثال، كل شقة في صف).</li>
+        <li>نزّل قالب الإكسل وعبّيه (احذف صفي المثال، كل عرض في صف).</li>
         <li>ارفع الملف هنا، راجع المعاينة والأخطاء، ثم اضغط «تطبيق ونشر فورًا».</li>
-        <li>الشقة بنفس الكود تُحدّث، والجديدة تُضاف، والخلايا الفارغة لا تمسح البيانات الموجودة.</li>
+        <li>العرض بنفس الكود يُحدّث، والجديدة تُضاف، والخلايا الفارغة لا تمسح البيانات الموجودة.</li>
       </ol>
       <button class="btn" id="dlTemplate" type="button">⬇️ تنزيل قالب الإكسل</button>
       <label for="excelFile">ملف الإكسل (xlsx) أو CSV</label>
@@ -175,19 +179,23 @@ footer{text-align:center;color:var(--muted);padding:20px}
     </section>
 
     <section class="box">
-      <h2>🏠 الشقق المسجلة</h2>
+      <h2>🏠 العروض المسجلة</h2>
       <div class="grid2">
         <div><label for="search">بحث بالعنوان أو الحي أو الكود</label><input id="search" type="search" /></div>
         <div><label for="filterState">الحالة</label><select id="filterState">
           <option value="">الكل</option><option value="live">ظاهرة ومتاحة</option>
-          <option value="hidden">مخفية</option><option value="rented">تم التأجير</option></select></div>
+          <option value="hidden">مخفية</option><option value="rented">تم التأجير / تم البيع</option></select></div>
+        <div><label for="filterOffer">نوع العرض</label><select id="filterOffer">
+          <option value="">الكل — إيجار وبيع</option><option>إيجار</option><option>بيع</option></select></div>
+        <div><label for="filterProperty">نوع العقار</label><select id="filterProperty">
+          <option value="">الكل</option><option>شقة</option><option>فيلا</option><option>دوبلكس</option><option>دور</option><option>محل تجاري</option><option>مكتب</option><option>أرض</option><option>استراحة</option><option>أخرى</option></select></div>
       </div>
       <div id="list"></div>
     </section>
 
     <section class="box">
-      <h2>🗄️ الأرشيف (شقق محذوفة قابلة للاسترجاع)</h2>
-      <p>الشقق هنا مخفية من الموقع تمامًا، وبياناتها وصورتها وفيديوها محفوظة. «استرجاع» يعيدها كما كانت، و«حذف نهائي» يمسحها فعليًا لتحرير المساحة.</p>
+      <h2>🗄️ الأرشيف (عروض محذوفة قابلة للاسترجاع)</h2>
+      <p>العروض هنا مخفية من الموقع تمامًا، وبياناتها وصورتها وفيديوها محفوظة. «استرجاع» يعيدها كما كانت، و«حذف نهائي» يمسحها فعليًا لتحرير المساحة.</p>
       <div id="retentionBox" hidden>
         <label for="retentionDays">⏳ مدة الاحتفاظ بالأرشيف قبل الحذف النهائي التلقائي (للمالك فقط)</label>
         <div class="grid2">
@@ -201,7 +209,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
           </select>
           <button class="btn wa" id="saveRetention" type="button">حفظ المدة</button>
         </div>
-        <p>بعد انتهاء المدة تُحذف الشقة المؤرشفة نهائيًا تلقائيًا من قاعدة البيانات والتخزين. الاسترجاع قبل انتهاء المدة يلغي الحذف.</p>
+        <p>بعد انتهاء المدة يُحذف العرض المؤرشف نهائيًا تلقائيًا من قاعدة البيانات والتخزين. الاسترجاع قبل انتهاء المدة يلغي الحذف.</p>
       </div>
       <div id="archiveList"></div>
     </section>
@@ -278,8 +286,8 @@ $("saveRetention").addEventListener("click", async () => {
     const r = await api("/api/admin/settings", {method:"PUT", body:{archiveRetentionDays:Number($("retentionDays").value)}});
     archiveRetentionDays = r.archiveRetentionDays;
     showMsg(r.archiveRetentionDays
-      ? `تم حفظ مدة الاحتفاظ: ${r.archiveRetentionDays} يوم، وبعدها الحذف النهائي تلقائي ✅${r.purged ? " وحُذفت " + r.purged + " شقة منتهية المدة الآن." : ""}`
-      : "تم إيقاف الحذف التلقائي ✅ الشقق المؤرشفة تبقى لحد ما تحذفها نهائيًا بنفسك.");
+      ? `تم حفظ مدة الاحتفاظ: ${r.archiveRetentionDays} يوم، وبعدها الحذف النهائي تلقائي ✅${r.purged ? " وحُذف " + r.purged + " عرض منتهي المدة الآن." : ""}`
+      : "تم إيقاف الحذف التلقائي ✅ العروض المؤرشفة تبقى لحد ما تحذفها نهائيًا بنفسك.");
     loadApartments(); loadActivity();
   } catch(e) { showMsg(e.message, false); }
 });
@@ -335,7 +343,7 @@ window.resetUserPw = async id => {
   catch(e) { showMsg(e.message, false); }
 };
 window.deleteUser = async id => {
-  if (!confirm("حذف حساب المسوق نهائيًا؟ الشقق اللي أضافها هتفضل موجودة.")) return;
+  if (!confirm("حذف حساب المسوق نهائيًا؟ العروض اللي أضافها هتفضل موجودة.")) return;
   try { await api(`/api/admin/users/${id}`, {method:"DELETE"});
     showMsg("تم حذف الحساب ✅"); loadUsers(); loadActivity(); }
   catch(e) { showMsg(e.message, false); }
@@ -365,34 +373,38 @@ async function loadApartments(){
 }
 function renderList(){
   const q = $("search").value.trim(), st = $("filterState").value;
+  const fo = $("filterOffer").value, fp = $("filterProperty").value;
   const list = apartments.filter(a => !a.archived &&
-    (!q || (a.title+" "+a.district+" "+a.code).includes(q)) &&
+    (!fo || (a.offerType||"إيجار") === fo) &&
+    (!fp || (a.propertyType||"شقة") === fp) &&
+    (!q || (a.title+" "+a.district+" "+a.code+" "+(a.propertyType||"")).includes(q)) &&
     (!st || (st==="live" && a.visible && !a.rented) || (st==="hidden" && !a.visible && !a.rented) || (st==="rented" && a.rented)));
   $("list").innerHTML = list.length ? list.map(a => `
     <article class="apt">
       <h3>${esc(a.title)} ${a.code ? "• رقم "+esc(a.code) : ""}</h3>
-      ${a.rented ? '<span class="badge b-rented">تم التأجير — مخفية من الموقع</span>'
-        : a.visible ? '<span class="badge b-live">ظاهرة على الموقع</span>' : '<span class="badge b-hidden">مخفية</span>'}
-      <div>📍 ${esc(a.district)} • ${esc(a.type)} • ${a.rooms ?? "-"} غرف • <b>${Number(a.price||0).toLocaleString("ar-SA")} ريال ${esc(a.period)}</b></div>
+      <span class="badge ${a.offerType==="بيع"?"b-hidden":"b-live"}">${a.offerType==="بيع"?"🏷️ للبيع":"🔑 للإيجار"} • ${esc(a.propertyType||"شقة")}</span>
+      ${a.rented ? `<span class="badge b-rented">${a.offerType==="بيع"?"تم البيع":"تم التأجير"} — مخفي من الموقع</span>`
+        : a.visible ? '<span class="badge b-live">ظاهر على الموقع</span>' : '<span class="badge b-hidden">مخفي</span>'}
+      <div>📍 ${esc(a.district)}${a.area ? " • 📐 " + a.area + " م²" : ""}${a.frontage ? " • 🧭 " + esc(a.frontage) : ""} • ${esc(a.type)} • ${a.rooms ?? "-"} غرف • <b>${Number(a.price||0).toLocaleString("ar-SA")} ريال ${a.offerType==="بيع"?"إجمالي":esc(a.period)}</b></div>
       ${(a.createdByName || a.updatedByName) ? `<div style="color:var(--muted);font-size:14px">👤 أضافها: ${esc(a.createdByName || "-")}${a.createdAt ? " • " + esc(a.createdAt) : ""} — آخر تعديل: ${esc(a.updatedByName || "-")}${a.updatedAt ? " • " + esc(a.updatedAt) : ""}</div>` : ""}
       ${a.photo ? `<img src="${esc(a.photo)}" alt="">` : ""}
       ${a.video ? `<video controls preload="metadata" src="${esc(a.video)}"></video>` : ""}
       <div>
         <button class="btn" onclick="editApt(${a.id})">✏️ تعديل</button>
         ${a.rented
-          ? `<button class="btn wa" onclick="setState(${a.id},{rented:false,visible:true})">↩️ فضيت — إظهارها متاحة</button>`
-          : `<button class="btn gold" onclick="setState(${a.id},{rented:true})">✅ تم التأجير</button>
+          ? `<button class="btn wa" onclick="setState(${a.id},{rented:false,visible:true})">↩️ إعادة إظهاره متاحًا</button>`
+          : `<button class="btn gold" onclick="setState(${a.id},{rented:true})">✅ ${a.offerType==="بيع"?"تم البيع":"تم التأجير"}</button>
              <button class="btn" onclick="setState(${a.id},{visible:${a.visible ? "false" : "true"}})">${a.visible ? "🙈 إخفاء" : "👁️ إظهار"}</button>`}
         <button class="btn danger" onclick="deleteApt(${a.id})">🗑️ حذف (للأرشيف)</button>
       </div>
     </article>`).join("")
-    : "<p>لا توجد شقق مطابقة. أضف أول شقة من النموذج فوق.</p>";
+    : "<p>لا توجد عروض مطابقة. أضف أول عرض من النموذج فوق.</p>";
   const arch = apartments.filter(a => a.archived);
   $("archiveList").innerHTML = arch.length ? arch.map(a => `
     <article class="apt">
       <h3>${esc(a.title)} ${a.code ? "• رقم "+esc(a.code) : ""}</h3>
       <span class="badge b-hidden">في الأرشيف — مخفية من الموقع</span>
-      <div>📍 ${esc(a.district)} • ${esc(a.type)} • <b>${Number(a.price||0).toLocaleString("ar-SA")} ريال ${esc(a.period)}</b></div>
+      <div>📍 ${esc(a.district)} • ${a.offerType==="بيع"?"🏷️ للبيع":"🔑 للإيجار"} • ${esc(a.propertyType||"شقة")}${a.area ? " • 📐 " + a.area + " م²" : ""} • <b>${Number(a.price||0).toLocaleString("ar-SA")} ريال ${a.offerType==="بيع"?"إجمالي":esc(a.period)}</b></div>
       <div style="color:var(--muted);font-size:14px">👤 حذفها: ${esc(a.archivedByName || "-")}${a.archivedAt ? " • " + esc(a.archivedAt) : ""}</div>
       <div style="font-weight:700">${archiveRetentionDays && a.purgeAt
         ? "⏳ سيُحذف نهائيًا تلقائيًا بتاريخ " + esc(a.purgeAt) + " (متبقي " + a.purgeInDays + " يوم) — الاسترجاع قبلها يلغي الحذف"
@@ -407,13 +419,13 @@ function renderList(){
 }
 window.restoreApt = async id => {
   try { await api(`/api/admin/apartments/${id}/state`, {method:"POST", body:{archived:false}});
-    showMsg("تم استرجاع الشقة من الأرشيف كما كانت ✅"); loadApartments();
+    showMsg("تم استرجاع العرض من الأرشيف كما كان ✅"); loadApartments();
     if (me && me.role === "owner") loadActivity(); }
   catch(e) { showMsg(e.message, false); }
 };
 window.deleteForever = async id => {
   const a = apartments.find(x => x.id === id);
-  const word = prompt(`حذف نهائي للشقة «${a ? a.title : id}» من قاعدة البيانات والتخزين، ولا يمكن التراجع ولا الاسترجاع بعدها.\nللتأكيد اكتب: حذف نهائي`);
+  const word = prompt(`حذف نهائي للعرض «${a ? a.title : id}» من قاعدة البيانات والتخزين، ولا يمكن التراجع ولا الاسترجاع بعدها.\nللتأكيد اكتب: حذف نهائي`);
   if (word === null) return;
   if (word.trim() !== "حذف نهائي") return showMsg("لم يتم الحذف: كلمة التأكيد غير صحيحة.", false);
   try { await api(`/api/admin/apartments/${id}?permanent=1`, {method:"DELETE"});
@@ -423,23 +435,28 @@ window.deleteForever = async id => {
 };
 $("search").addEventListener("input", renderList);
 $("filterState").addEventListener("change", renderList);
+$("filterOffer").addEventListener("change", renderList);
+$("filterProperty").addEventListener("change", renderList);
 
 window.setState = async (id, state) => {
   try { await api(`/api/admin/apartments/${id}/state`, {method:"POST", body:state});
-    showMsg(state.rented ? "تم تعليمها «تم التأجير» واختفت من الموقع فورًا، وبياناتها باقية هنا." : "تم التحديث ونُشر فورًا ✅");
+    const cur = apartments.find(x => x.id === id);
+    showMsg(state.rented ? `تم تعليمه «${cur && cur.offerType==="بيع" ? "تم البيع" : "تم التأجير"}» واختفى من الموقع فورًا، وبياناته باقية هنا.` : "تم التحديث ونُشر فورًا ✅");
     loadApartments(); }
   catch(e) { showMsg(e.message, false); }
 };
 window.deleteApt = async id => {
   const a = apartments.find(x => x.id === id);
-  if (!confirm(`حذف الشقة «${a ? a.title : id}»؟ هتختفي من الموقع فورًا وتنتقل للأرشيف ببياناتها وصورتها وفيديوها، وتقدر تسترجعها من الأرشيف لو بالخطأ.`)) return;
+  if (!confirm(`حذف العرض «${a ? a.title : id}»؟ هيختفي من الموقع فورًا وتنتقل للأرشيف ببياناتها وصورتها وفيديوها، وتقدر تسترجعه من الأرشيف لو بالخطأ.`)) return;
   try { await api(`/api/admin/apartments/${id}`, {method:"DELETE"});
-    showMsg("تم الحذف ونقلها للأرشيف ✅ تقدر تسترجعها من قسم الأرشيف تحت."); loadApartments(); if (me && me.role === "owner") loadActivity(); }
+    showMsg("تم الحذف ونقله للأرشيف ✅ تقدر تسترجعه من قسم الأرشيف تحت."); loadApartments(); if (me && me.role === "owner") loadActivity(); }
   catch(e) { showMsg(e.message, false); }
 };
 window.editApt = id => {
   const a = apartments.find(x => x.id === id); if (!a) return;
   $("fId").value = a.id; $("fCode").value = a.code||""; $("fTitle").value = a.title;
+  $("fOfferType").value = a.offerType || "إيجار"; $("fPropertyType").value = a.propertyType || "شقة";
+  $("fArea").value = a.area ?? ""; $("fFrontage").value = a.frontage || ""; syncOfferFields();
   $("fDistrict").value = a.district||""; $("fType").value = a.type||"عوائل";
   $("fRooms").value = a.rooms ?? ""; $("fHalls").value = a.halls ?? "";
   $("fBaths").value = a.baths ?? ""; $("fKitchen").value = a.kitchen ?? "";
@@ -459,7 +476,7 @@ window.editApt = id => {
   $("videoPreview").src = a.video||""; $("videoPreview").style.display = a.video ? "block" : "none";
   $("removeVideoBtn").hidden = !isUploaded;
   $("videoStatus").textContent = isUploaded ? "يوجد فيديو مرفوع حاليًا." : "";
-  $("formTitle").textContent = "✏️ تعديل شقة: " + a.title;
+  $("formTitle").textContent = "✏️ تعديل عرض: " + a.title;
   $("aptForm").scrollIntoView({behavior:"smooth"});
 };
 
@@ -503,7 +520,7 @@ $("videoFile").addEventListener("change", e => {
       const data = JSON.parse(xhr.responseText);
       if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
         uploadedVideoUrl = data.url;
-        $("videoStatus").textContent = "تم رفع الفيديو ✅ احفظ الشقة ليظهر على الموقع.";
+        $("videoStatus").textContent = "تم رفع الفيديو ✅ احفظ العرض ليظهر على الموقع.";
         $("removeVideoBtn").hidden = false;
       } else throw new Error(data.error || "فشل الرفع");
     } catch(err) { $("videoStatus").textContent = ""; showMsg(err.message, false); }
@@ -518,15 +535,24 @@ $("removeVideoBtn").addEventListener("click", async () => {
     const key = decodeURIComponent(uploadedVideoUrl.split("/media/")[1] || "");
     await api("/api/admin/media/" + encodeURIComponent(key), {method:"DELETE"});
     uploadedVideoUrl = ""; $("videoPreview").removeAttribute("src"); $("videoPreview").style.display = "none";
-    $("removeVideoBtn").hidden = true; $("videoStatus").textContent = "تم حذف الفيديو. احفظ الشقة لتثبيت الحذف على الموقع.";
+    $("removeVideoBtn").hidden = true; $("videoStatus").textContent = "تم حذف الفيديو. احفظ العرض لتثبيت الحذف على الموقع.";
   } catch(e) { showMsg(e.message, false); }
 });
 
 // ---------- save ----------
+function syncOfferFields(){
+  const sale = $("fOfferType").value === "بيع";
+  $("fRentedClosed").textContent = sale ? "تم البيع" : "تم التأجير";
+  if (sale) $("fPeriod").value = "إجمالي";
+  else if ($("fPeriod").value === "إجمالي") $("fPeriod").value = "سنوي";
+}
+$("fOfferType").addEventListener("change", syncOfferFields);
 function formData(){
   const numOrUndef = id => $(id).value === "" ? undefined : Number($(id).value);
   return {
     code: $("fCode").value.trim(), title: $("fTitle").value.trim(), district: $("fDistrict").value.trim(),
+    offerType: $("fOfferType").value, propertyType: $("fPropertyType").value,
+    area: numOrUndef("fArea"), frontage: $("fFrontage").value.trim(),
     type: $("fType").value, rooms: numOrUndef("fRooms"), halls: numOrUndef("fHalls"),
     baths: numOrUndef("fBaths"), kitchen: numOrUndef("fKitchen"), floor: $("fFloor").value.trim(),
     elevator: $("fElevator").value === "" ? undefined : $("fElevator").value === "1",
@@ -552,30 +578,32 @@ function resetForm(){
   $("aptForm").reset(); $("fId").value = ""; photoDataUrl = ""; uploadedVideoUrl = "";
   $("photoPreview").style.display = "none"; $("videoPreview").style.display = "none";
   $("videoPreview").removeAttribute("src"); $("removeVideoBtn").hidden = true;
-  $("videoStatus").textContent = ""; $("formTitle").textContent = "➕ إضافة شقة جديدة";
+  $("videoStatus").textContent = ""; $("formTitle").textContent = "➕ إضافة عرض جديد"; syncOfferFields();
   $("fDate").value = new Date().toISOString().slice(0,10);
 }
 $("resetBtn").addEventListener("click", resetForm);
 $("fDate").value = new Date().toISOString().slice(0,10);
 
 // ---------- excel ----------
-const HEADERS = ["كود","عنوان","حي","عوائل/عزاب","غرف","صالات","حمامات","مطبخ","دور","مصعد","مفروشة","سعر","سنوي/شهري","تاريخ الإضافة","رابط صورة","رابط فيديو","تفاصيل/شروط"];
+const HEADERS = ["كود","عنوان","نوع العرض","نوع العقار","حي","مساحة م²","واجهة/شارع","عوائل/عزاب","غرف","صالات","حمامات","مطبخ","دور","مصعد","مفروشة","سعر","سنوي/شهري","تاريخ الإضافة","رابط صورة","رابط فيديو","تفاصيل/شروط"];
 $("dlTemplate").addEventListener("click", () => {
   if (typeof XLSX === "undefined") return showMsg("تعذر تحميل مكتبة الإكسل، تحقق من الاتصال.", false);
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet([HEADERS,
-    ["مثال — احذفه","شقة عوائل في حي المحاسن","المحاسن","عوائل",3,1,2,1,"الدور الثاني","نعم","لا",18000,"سنوي","2026-12-31","","","مثال فقط — احذف هذا الصف"]]);
+    ["مثال — احذفه","شقة عوائل في حي المحاسن","إيجار","شقة","المحاسن",120,"","عوائل",3,1,2,1,"الدور الثاني","نعم","لا",18000,"سنوي","2026-12-31","","","مثال فقط — احذف هذا الصف"],
+    ["مثال — احذفه","فيلا للبيع في حي المحاسن","بيع","فيلا","المحاسن",300,"شمالية على شارع 20","عوائل",5,2,4,1,"","لا","لا",900000,"إجمالي","2026-12-31","","","مثال فقط — احذف هذا الصف"]]);
   ws["!cols"] = HEADERS.map(()=>({wch:16}));
-  XLSX.utils.book_append_sheet(wb, ws, "الشقق");
+  XLSX.utils.book_append_sheet(wb, ws, "العروض");
   const ws2 = XLSX.utils.aoa_to_sheet([
-    ["طريقة رفع بيانات الشقق — مؤسسة تميز الإنجاز"],
-    ["1","احذف صف «مثال — احذفه» واكتب كل شقة في صف. الأعمدة المهمة: العنوان، الحي، السعر."],
-    ["2","عوائل/عزاب: عوائل أو عزاب. مصعد ومفروشة: نعم أو لا. سنوي/شهري: سنوي أو شهري."],
-    ["3","ارفع الملف في صفحة إدارة الشقق، راجع المعاينة، ثم «تطبيق ونشر فورًا»."],
-    ["4","نفس الكود يحدّث الشقة، والخلايا الفارغة لا تمسح البيانات الموجودة."]]);
+    ["طريقة رفع بيانات العروض العقارية — مؤسسة تميز الإنجاز"],
+    ["1","احذف صفي «مثال — احذفه» واكتب كل عرض في صف. الأعمدة المهمة: العنوان، نوع العرض، نوع العقار، الحي، السعر."],
+    ["2","نوع العرض: إيجار أو بيع. نوع العقار: شقة، فيلا، دوبلكس، دور، محل تجاري، مكتب، أرض، استراحة، أخرى."],
+    ["3","للبيع اكتب السعر الإجمالي و«إجمالي» في سنوي/شهري. للإيجار: سنوي أو شهري. المساحة بالمتر المربع."],
+    ["4","ارفع الملف في صفحة إدارة العروض، راجع المعاينة، ثم «تطبيق ونشر فورًا». القالب القديم بدون الأعمدة الجديدة يعمل أيضًا ويُعامل إيجار/شقة."],
+    ["5","نفس الكود يحدّث العرض، والخلايا الفارغة لا تمسح البيانات الموجودة."]]);
   ws2["!cols"] = [{wch:8},{wch:110}];
   XLSX.utils.book_append_sheet(wb, ws2, "طريقة الرفع");
-  XLSX.writeFile(wb, "قالب-بيانات-الشقق.xlsx");
+  XLSX.writeFile(wb, "قالب-بيانات-العروض.xlsx");
 });
 const yesNo = v => { const s = String(v??"").trim().toLowerCase();
   if (["نعم","يوجد","yes","true","1"].includes(s)) return true;
@@ -592,32 +620,34 @@ $("excelFile").addEventListener("change", async e => {
     const errors = [];
     rows.forEach((r, i) => {
       const l = {code:String(r["كود"]||"").trim(), title:String(r["عنوان"]||"").trim(),
-        district:String(r["حي"]||"").trim(), type:String(r["عوائل/عزاب"]||"").trim(),
+        offerType:String(r["نوع العرض"]||"").trim(), propertyType:String(r["نوع العقار"]||"").trim(),
+        district:String(r["حي"]||"").trim(), area:numV(r["مساحة م²"] ?? r["مساحة"] ?? r["المساحة"]),
+        frontage:String(r["واجهة/شارع"]||r["واجهة"]||"").trim(), type:String(r["عوائل/عزاب"]||"").trim(),
         rooms:numV(r["غرف"]), halls:numV(r["صالات"]), baths:numV(r["حمامات"]), kitchen:numV(r["مطبخ"]),
         floor:String(r["دور"]||"").trim(), elevator:yesNo(r["مصعد"]), furnished:yesNo(r["مفروشة"]),
         price:numV(r["سعر"]), period:String(r["سنوي/شهري"]||"").trim(),
         date:String(r["تاريخ الإضافة"]||"").trim(), photo:String(r["رابط صورة"]||"").trim(),
         video:String(r["رابط فيديو"]||"").trim(), details:String(r["تفاصيل/شروط"]||"").trim()};
       const st = String(r["الحالة"]||"").trim();
-      if (st === "مؤجرة") { l.rented = true; }
+      if (st === "مؤجرة" || st === "مباعة" || st === "تم التأجير" || st === "تم البيع") { l.rented = true; }
       else if (st === "مخفية") { l.visible = false; l.rented = false; }
       else if (st === "متاحة") { l.visible = true; l.rented = false; }
       Object.keys(l).forEach(k => { if (l[k] === "" || l[k] === undefined) delete l[k]; });
       if (!Object.keys(l).length) return;
       if (String(l.code||"").includes("مثال") || String(l.title||"").includes("مثال")) { errors.push(`الصف ${i+2}: صف المثال ما زال موجودًا — احذفه.`); return; }
       const existing = l.code && apartments.some(a => a.code === l.code);
-      if (!existing && !l.title) { errors.push(`الصف ${i+2}: العنوان ناقص لشقة جديدة.`); return; }
+      if (!existing && !l.title) { errors.push(`الصف ${i+2}: العنوان ناقص لعرض جديد.`); return; }
       excelRows.push(l);
     });
     let html = "";
     if (errors.length) html += `<div class="msg err" style="display:block">⚠️ ${errors.map(esc).join("<br>")}</div>`;
     if (excelRows.length) {
       html += `<div class="msg ok" style="display:block">✅ جاهز للنشر: ${excelRows.length} صف. راجع المعاينة ثم اضغط «تطبيق ونشر فورًا».</div>`;
-      $("excelPreview").innerHTML = `<table><thead><tr><th>كود</th><th>عنوان</th><th>حي</th><th>سعر</th></tr></thead><tbody>${
-        excelRows.map(l=>`<tr><td>${esc(l.code||"")}</td><td>${esc(l.title||"(تحديث)")}</td><td>${esc(l.district||"")}</td><td>${l.price ?? ""}</td></tr>`).join("")}</tbody></table>`;
+      $("excelPreview").innerHTML = `<table><thead><tr><th>كود</th><th>عنوان</th><th>العرض</th><th>العقار</th><th>حي</th><th>سعر</th></tr></thead><tbody>${
+        excelRows.map(l=>`<tr><td>${esc(l.code||"")}</td><td>${esc(l.title||"(تحديث)")}</td><td>${esc(l.offerType||"إيجار")}</td><td>${esc(l.propertyType||"شقة")}</td><td>${esc(l.district||"")}</td><td>${l.price ?? ""}</td></tr>`).join("")}</tbody></table>`;
       $("applyExcel").disabled = false;
     }
-    $("excelStatus").innerHTML = html || '<div class="msg err" style="display:block">لم يتم العثور على شقق في الملف.</div>';
+    $("excelStatus").innerHTML = html || '<div class="msg err" style="display:block">لم يتم العثور على عروض في الملف.</div>';
   } catch(err) { showMsg("تعذرت قراءة الملف. تأكد أنه إكسل xlsx أو CSV سليم.", false); }
 });
 $("applyExcel").addEventListener("click", async () => {
@@ -635,21 +665,22 @@ $("exportBtn").addEventListener("click", async () => {
     await loadApartments();
     const yn = v => v === null || v === undefined || v === "" ? "" : (v ? "نعم" : "لا");
     const rows = apartments.map(a => [
-      a.code || "", a.title || "", a.district || "", a.type || "",
+      a.code || "", a.title || "", a.offerType || "إيجار", a.propertyType || "شقة",
+      a.district || "", a.area ?? "", a.frontage || "", a.type || "",
       a.rooms ?? "", a.halls ?? "", a.baths ?? "", a.kitchen ?? "",
       a.floor || "", yn(a.elevator), yn(a.furnished),
-      a.price ?? "", a.period || "", a.date || "",
+      a.price ?? "", a.offerType === "بيع" ? "إجمالي" : (a.period || ""), a.date || "",
       String(a.photo || "").startsWith("data:") ? "" : (a.photo || ""),
       a.video || "", a.details || "",
-      a.rented ? "مؤجرة" : (a.visible ? "متاحة" : "مخفية")]);
+      a.archived ? "في الأرشيف" : a.rented ? (a.offerType === "بيع" ? "مباعة" : "مؤجرة") : (a.visible ? "متاحة" : "مخفية")]);
     const wb = XLSX.utils.book_new();
     wb.Workbook = {Views:[{RTL:true}]};
     const ws = XLSX.utils.aoa_to_sheet([[...HEADERS, "الحالة"], ...rows]);
     ws["!cols"] = [...HEADERS, "الحالة"].map(()=>({wch:16}));
     ws["!autofilter"] = {ref: ws["!ref"]};
-    XLSX.utils.book_append_sheet(wb, ws, "الشقق");
-    XLSX.writeFile(wb, "شقق-تميز-الإنجاز-" + new Date().toISOString().slice(0,10) + ".xlsx");
-    showMsg("تم تصدير " + rows.length + " شقة إلى ملف Excel ✅ الملف نفسه يصلح لإعادة الرفع هنا كنسخة احتياطية.");
+    XLSX.utils.book_append_sheet(wb, ws, "العروض");
+    XLSX.writeFile(wb, "عروض-تميز-الإنجاز-" + new Date().toISOString().slice(0,10) + ".xlsx");
+    showMsg("تم تصدير " + rows.length + " عرض إلى ملف Excel ✅ الملف نفسه يصلح لإعادة الرفع هنا كنسخة احتياطية.");
   } catch(e) { showMsg(e.message || "تعذر التصدير", false); }
 });
 
