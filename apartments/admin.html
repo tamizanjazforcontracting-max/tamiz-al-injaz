@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
     <section class="box">
       <h2>👋 مرحبًا <span id="who"></span></h2>
       <a class="btn" href="./" target="_blank" rel="noopener">فتح صفحة الشقق العامة</a>
-      <button class="btn" id="exportBtn" type="button">⬇️ تصدير الشقق CSV</button>
+      <button class="btn" id="exportBtn" type="button">⬇️ تصدير Excel</button>
       <button class="btn" id="logoutBtn" type="button">تسجيل الخروج</button>
       <div class="note" style="margin-top:12px">
         الفرق مهم: <b>«تم التأجير»</b> يخفي الشقة من الموقع فورًا ويبقي بياناتها هنا لإعادة إظهارها لو فضيت.
@@ -421,6 +421,10 @@ $("excelFile").addEventListener("change", async e => {
         price:numV(r["سعر"]), period:String(r["سنوي/شهري"]||"").trim(),
         date:String(r["تاريخ الإضافة"]||"").trim(), photo:String(r["رابط صورة"]||"").trim(),
         video:String(r["رابط فيديو"]||"").trim(), details:String(r["تفاصيل/شروط"]||"").trim()};
+      const st = String(r["الحالة"]||"").trim();
+      if (st === "مؤجرة") { l.rented = true; }
+      else if (st === "مخفية") { l.visible = false; l.rented = false; }
+      else if (st === "متاحة") { l.visible = true; l.rented = false; }
       Object.keys(l).forEach(k => { if (l[k] === "" || l[k] === undefined) delete l[k]; });
       if (!Object.keys(l).length) return;
       if (String(l.code||"").includes("مثال") || String(l.title||"").includes("مثال")) { errors.push(`الصف ${i+2}: صف المثال ما زال موجودًا — احذفه.`); return; }
@@ -447,15 +451,29 @@ $("applyExcel").addEventListener("click", async () => {
   } catch(e) { showMsg(e.message, false); }
 });
 
-// ---------- export ----------
+// ---------- export (Excel .xlsx, same columns as template — re-importable as backup) ----------
 $("exportBtn").addEventListener("click", async () => {
   try {
-    const r = await fetch(API + "/api/admin/export.csv", {headers:{Authorization:"Bearer "+token}});
-    if (!r.ok) throw new Error("تعذر التصدير");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(await r.blob()); a.download = "شقق-تميز-الإنجاز.csv";
-    document.body.appendChild(a); a.click(); a.remove();
-  } catch(e) { showMsg(e.message, false); }
+    if (typeof XLSX === "undefined") return showMsg("تعذر تحميل مكتبة الإكسل، تحقق من الاتصال.", false);
+    await loadApartments();
+    const yn = v => v === null || v === undefined || v === "" ? "" : (v ? "نعم" : "لا");
+    const rows = apartments.map(a => [
+      a.code || "", a.title || "", a.district || "", a.type || "",
+      a.rooms ?? "", a.halls ?? "", a.baths ?? "", a.kitchen ?? "",
+      a.floor || "", yn(a.elevator), yn(a.furnished),
+      a.price ?? "", a.period || "", a.date || "",
+      String(a.photo || "").startsWith("data:") ? "" : (a.photo || ""),
+      a.video || "", a.details || "",
+      a.rented ? "مؤجرة" : (a.visible ? "متاحة" : "مخفية")]);
+    const wb = XLSX.utils.book_new();
+    wb.Workbook = {Views:[{RTL:true}]};
+    const ws = XLSX.utils.aoa_to_sheet([[...HEADERS, "الحالة"], ...rows]);
+    ws["!cols"] = [...HEADERS, "الحالة"].map(()=>({wch:16}));
+    ws["!autofilter"] = {ref: ws["!ref"]};
+    XLSX.utils.book_append_sheet(wb, ws, "الشقق");
+    XLSX.writeFile(wb, "شقق-تميز-الإنجاز-" + new Date().toISOString().slice(0,10) + ".xlsx");
+    showMsg("تم تصدير " + rows.length + " شقة إلى ملف Excel ✅ الملف نفسه يصلح لإعادة الرفع هنا كنسخة احتياطية.");
+  } catch(e) { showMsg(e.message || "تعذر التصدير", false); }
 });
 
 initAuth();
