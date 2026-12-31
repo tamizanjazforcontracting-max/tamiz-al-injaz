@@ -74,10 +74,40 @@ footer{text-align:center;color:var(--muted);padding:20px}
       <a class="btn" href="./" target="_blank" rel="noopener">فتح صفحة الشقق العامة</a>
       <button class="btn" id="exportBtn" type="button">⬇️ تصدير Excel</button>
       <button class="btn" id="logoutBtn" type="button">تسجيل الخروج</button>
+      <div id="mustChange" class="note" hidden style="margin-top:12px">🔑 دي أول مرة تدخل بكلمة مرور مؤقتة. غيّرها دلوقتي من قسم «كلمة مروري» تحت، واختار كلمة يعرفها أنت بس.</div>
       <div class="note" style="margin-top:12px">
-        الفرق مهم: <b>«تم التأجير»</b> يخفي الشقة من الموقع فورًا ويبقي بياناتها هنا لإعادة إظهارها لو فضيت.
-        <b>«حذف نهائي»</b> يمسح الشقة وملف الفيديو المرفوع من التخزين نهائيًا لتحرير المساحة، ولا يمكن التراجع عنه.
+        الفرق مهم: <b>«تم التأجير»</b> يخفي الشقة من الموقع ويبقيها هنا لإعادة إظهارها لو فضيت.
+        <b>«حذف (للأرشيف)»</b> ينقلها لقسم الأرشيف تحت، تختفي من الموقع فورًا وبياناتها وصورتها وفيديوها محفوظة، وتقدر <b>تسترجعها</b> لو الحذف كان بالخطأ.
+        <b>«حذف نهائي»</b> موجود في الأرشيف فقط، وهو اللي يمسح فعليًا من قاعدة البيانات والتخزين ولا يمكن التراجع عنه.
       </div>
+    </section>
+
+    <section class="box" id="usersBox" hidden>
+      <h2>👥 المسوقون</h2>
+      <p>اعمل حسابًا لصالح وحسابًا لطلال، وادّي كل واحد اسم المستخدم وكلمة المرور المؤقتة بنفسك (واتساب أو مكالمة)، وكل واحد هيغيّر كلمة مروره أول دخول. المسوق يقدر يضيف ويعدّل ويعلّم «تم التأجير» ويخفي ويظهر ويرفع صور وفيديو وإكسل ويصدّر Excel ويحذف نهائيًا، لكن إدارة المستخدمين وسجل النشاط للمالك فقط.</p>
+      <form id="userForm">
+        <div class="grid2">
+          <div><label for="uName">اسم المسوق</label><input id="uName" required placeholder="صالح عايد الدوسري" /></div>
+          <div><label for="uUsername">اسم المستخدم (إنجليزي)</label><input id="uUsername" required placeholder="saleh" /></div>
+          <div><label for="uPassword">كلمة مرور مؤقتة (8 أحرف على الأقل)</label><input id="uPassword" required placeholder="مؤقتة — سيغيّرها أول دخول" /></div>
+        </div>
+        <p><button class="btn wa" type="submit">➕ إنشاء حساب مسوق</button></p>
+      </form>
+      <div id="usersList"></div>
+      <h3>🕘 سجل النشاط الأخير</h3>
+      <p>من أضاف أو عدّل أو علّم مؤجرة أو حذف ماذا ومتى.</p>
+      <div id="activityList"></div>
+    </section>
+
+    <section class="box">
+      <h2>🔑 كلمة مروري</h2>
+      <form id="pwForm">
+        <div class="grid2">
+          <div><label for="pwCurrent">كلمة المرور الحالية</label><input id="pwCurrent" type="password" autocomplete="current-password" required /></div>
+          <div><label for="pwNew">كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="pwNew" type="password" autocomplete="new-password" required /></div>
+        </div>
+        <p><button class="btn wa" type="submit">تغيير كلمة المرور</button></p>
+      </form>
     </section>
 
     <section class="box">
@@ -154,6 +184,27 @@ footer{text-align:center;color:var(--muted);padding:20px}
       </div>
       <div id="list"></div>
     </section>
+
+    <section class="box">
+      <h2>🗄️ الأرشيف (شقق محذوفة قابلة للاسترجاع)</h2>
+      <p>الشقق هنا مخفية من الموقع تمامًا، وبياناتها وصورتها وفيديوها محفوظة. «استرجاع» يعيدها كما كانت، و«حذف نهائي» يمسحها فعليًا لتحرير المساحة.</p>
+      <div id="retentionBox" hidden>
+        <label for="retentionDays">⏳ مدة الاحتفاظ بالأرشيف قبل الحذف النهائي التلقائي (للمالك فقط)</label>
+        <div class="grid2">
+          <select id="retentionDays">
+            <option value="1">يوم واحد</option>
+            <option value="3">3 أيام</option>
+            <option value="7">7 أيام</option>
+            <option value="14">14 يومًا</option>
+            <option value="30">30 يومًا</option>
+            <option value="0">بدون حذف تلقائي</option>
+          </select>
+          <button class="btn wa" id="saveRetention" type="button">حفظ المدة</button>
+        </div>
+        <p>بعد انتهاء المدة تُحذف الشقة المؤرشفة نهائيًا تلقائيًا من قاعدة البيانات والتخزين. الاسترجاع قبل انتهاء المدة يلغي الحذف.</p>
+      </div>
+      <div id="archiveList"></div>
+    </section>
   </div>
 </main>
 
@@ -163,7 +214,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
 const API = "https://tamiz-apartments-api.almaraivet.workers.dev";
 const $ = id => document.getElementById(id);
 let token = sessionStorage.getItem("tamizAdminToken") || "";
-let apartments = [], excelRows = [], uploadedVideoUrl = "";
+let apartments = [], excelRows = [], uploadedVideoUrl = "", me = null, archiveRetentionDays = 7;
 
 function showMsg(text, ok=true){
   const m = $("msg"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "err");
@@ -194,7 +245,7 @@ async function initAuth(){
       $("authHint").textContent = "ادخل باسم المستخدم وكلمة المرور الخاصين بالإدارة.";
     }
   } catch(e) { showMsg("تعذر الاتصال بخادم الإدارة: " + e.message, false); }
-  if (token) { try { const me = await api("/api/admin/me"); enterAdmin(me.username); } catch(e) { token=""; sessionStorage.removeItem("tamizAdminToken"); } }
+  if (token) { try { enterAdmin(await api("/api/admin/me")); } catch(e) { token=""; sessionStorage.removeItem("tamizAdminToken"); } }
 }
 $("authForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -202,14 +253,103 @@ $("authForm").addEventListener("submit", async e => {
     const body = {username: $("username").value.trim(), password: $("password").value, setupToken: $("setupToken").value.trim()};
     const r = await api(setupNeeded ? "/api/admin/setup" : "/api/admin/login", {method:"POST", body});
     token = r.token; sessionStorage.setItem("tamizAdminToken", token);
-    enterAdmin(r.username);
+    enterAdmin(r);
     showMsg(setupNeeded ? "تم إنشاء حساب الإدارة ✅ احفظ بيانات الدخول عندك." : "تم تسجيل الدخول ✅");
   } catch(err) { showMsg(err.message, false); }
 });
-function enterAdmin(username){
-  $("authBox").hidden = true; $("adminArea").hidden = false; $("who").textContent = username;
+function enterAdmin(info){
+  me = info;
+  $("authBox").hidden = true; $("adminArea").hidden = false;
+  $("who").textContent = (info.displayName || info.username) + (info.role === "owner" ? " (المالك)" : " (مسوق)");
+  $("mustChange").hidden = !info.mustChangePassword;
+  $("usersBox").hidden = info.role !== "owner";
+  $("retentionBox").hidden = info.role !== "owner";
+  if (info.role === "owner") { loadUsers(); loadActivity(); loadSettings(); }
   loadApartments();
 }
+async function loadSettings(){
+  try { const st = await api("/api/admin/settings");
+    archiveRetentionDays = st.archiveRetentionDays;
+    $("retentionDays").value = String(st.archiveRetentionDays);
+  } catch(e) { showMsg(e.message, false); }
+}
+$("saveRetention").addEventListener("click", async () => {
+  try {
+    const r = await api("/api/admin/settings", {method:"PUT", body:{archiveRetentionDays:Number($("retentionDays").value)}});
+    archiveRetentionDays = r.archiveRetentionDays;
+    showMsg(r.archiveRetentionDays
+      ? `تم حفظ مدة الاحتفاظ: ${r.archiveRetentionDays} يوم، وبعدها الحذف النهائي تلقائي ✅${r.purged ? " وحُذفت " + r.purged + " شقة منتهية المدة الآن." : ""}`
+      : "تم إيقاف الحذف التلقائي ✅ الشقق المؤرشفة تبقى لحد ما تحذفها نهائيًا بنفسك.");
+    loadApartments(); loadActivity();
+  } catch(e) { showMsg(e.message, false); }
+});
+async function loadUsers(){
+  try {
+    const users = (await api("/api/admin/users")).users;
+    $("usersList").innerHTML = users.map(u => `
+      <article class="apt">
+        <h3>${esc(u.displayName)} <span class="badge ${u.role==="owner"?"b-live":"b-hidden"}">${u.role==="owner"?"مالك":"مسوق"}</span>
+        ${u.active ? '<span class="badge b-live">مفعّل</span>' : '<span class="badge b-rented">معطّل</span>'}
+        ${u.mustChangePassword ? '<span class="badge b-hidden">لسه ما غيّرش كلمة المرور المؤقتة</span>' : ""}</h3>
+        <div>اسم المستخدم: <b dir="ltr">${esc(u.username)}</b>${u.lastLoginAt ? " • آخر دخول: " + esc(u.lastLoginAt) : " • لم يدخل بعد"}</div>
+        ${u.role !== "owner" ? `<div>
+          <button class="btn" onclick="toggleUser(${u.id},${u.active ? "false" : "true"})">${u.active ? "⏸️ تعطيل" : "▶️ تفعيل"}</button>
+          <button class="btn" onclick="resetUserPw(${u.id})">🔑 إعادة تعيين كلمة المرور</button>
+          <button class="btn danger" onclick="deleteUser(${u.id})">🗑️ حذف الحساب</button>
+        </div>` : ""}
+      </article>`).join("");
+  } catch(e) { showMsg(e.message, false); }
+}
+async function loadActivity(){
+  try {
+    const items = (await api("/api/admin/activity")).activity;
+    $("activityList").innerHTML = items.length ? items.map(x => `
+      <div style="border-bottom:1px solid var(--line);padding:7px 0">
+        <b>${esc(x.displayName || x.username)}</b> — ${esc(x.action)}
+        ${x.apartmentTitle ? "«" + esc(x.apartmentTitle) + (x.apartmentCode ? " • رقم " + esc(x.apartmentCode) : "") + "»" : ""}
+        ${x.details ? "— " + esc(x.details) : ""}
+        <span style="color:var(--muted)">• ${esc(x.createdAt)}</span>
+      </div>`).join("") : "<p>لا نشاط مسجل بعد.</p>";
+  } catch(e) { showMsg(e.message, false); }
+}
+$("userForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    await api("/api/admin/users", {method:"POST", body:{displayName:$("uName").value.trim(),
+      username:$("uUsername").value.trim(), password:$("uPassword").value}});
+    showMsg("تم إنشاء حساب المسوق ✅ ادّيه اسم المستخدم وكلمة المرور المؤقتة بنفسك، وهيغيّرها أول دخول.");
+    e.target.reset(); loadUsers(); loadActivity();
+  } catch(err) { showMsg(err.message, false); }
+});
+window.toggleUser = async (id, active) => {
+  if (!active && !confirm("تعطيل الحساب؟ هيتسجل خروجه فورًا ومش هيقدر يدخل لحد ما تفعّله تاني.")) return;
+  try { await api(`/api/admin/users/${id}/state`, {method:"POST", body:{active}});
+    showMsg(active ? "تم التفعيل ✅" : "تم التعطيل وتسجيل خروجه فورًا ✅"); loadUsers(); loadActivity(); }
+  catch(e) { showMsg(e.message, false); }
+};
+window.resetUserPw = async id => {
+  const pw = prompt("اكتب كلمة مرور مؤقتة جديدة (8 أحرف على الأقل) وادّيها للمسوق بنفسك:");
+  if (!pw) return;
+  try { await api(`/api/admin/users/${id}/reset-password`, {method:"POST", body:{password:pw}});
+    showMsg("تمت إعادة التعيين ✅ المسوق هيغيّرها أول دخول."); loadUsers(); loadActivity(); }
+  catch(e) { showMsg(e.message, false); }
+};
+window.deleteUser = async id => {
+  if (!confirm("حذف حساب المسوق نهائيًا؟ الشقق اللي أضافها هتفضل موجودة.")) return;
+  try { await api(`/api/admin/users/${id}`, {method:"DELETE"});
+    showMsg("تم حذف الحساب ✅"); loadUsers(); loadActivity(); }
+  catch(e) { showMsg(e.message, false); }
+};
+$("pwForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    await api("/api/admin/change-password", {method:"POST",
+      body:{currentPassword:$("pwCurrent").value, newPassword:$("pwNew").value}});
+    showMsg("تم تغيير كلمة المرور ✅");
+    e.target.reset(); $("mustChange").hidden = true;
+    if (me) me.mustChangePassword = false;
+  } catch(err) { showMsg(err.message, false); }
+});
 $("logoutBtn").addEventListener("click", async () => {
   try { await api("/api/admin/logout", {method:"POST"}); } catch(e) {}
   token = ""; sessionStorage.removeItem("tamizAdminToken"); location.reload();
@@ -217,12 +357,15 @@ $("logoutBtn").addEventListener("click", async () => {
 
 // ---------- list ----------
 async function loadApartments(){
-  try { apartments = (await api("/api/admin/apartments")).apartments; renderList(); }
+  try { const r = await api("/api/admin/apartments");
+    apartments = r.apartments;
+    if (r.archiveRetentionDays !== undefined) archiveRetentionDays = r.archiveRetentionDays;
+    renderList(); }
   catch(e) { showMsg(e.message, false); }
 }
 function renderList(){
   const q = $("search").value.trim(), st = $("filterState").value;
-  const list = apartments.filter(a =>
+  const list = apartments.filter(a => !a.archived &&
     (!q || (a.title+" "+a.district+" "+a.code).includes(q)) &&
     (!st || (st==="live" && a.visible && !a.rented) || (st==="hidden" && !a.visible && !a.rented) || (st==="rented" && a.rented)));
   $("list").innerHTML = list.length ? list.map(a => `
@@ -231,6 +374,7 @@ function renderList(){
       ${a.rented ? '<span class="badge b-rented">تم التأجير — مخفية من الموقع</span>'
         : a.visible ? '<span class="badge b-live">ظاهرة على الموقع</span>' : '<span class="badge b-hidden">مخفية</span>'}
       <div>📍 ${esc(a.district)} • ${esc(a.type)} • ${a.rooms ?? "-"} غرف • <b>${Number(a.price||0).toLocaleString("ar-SA")} ريال ${esc(a.period)}</b></div>
+      ${(a.createdByName || a.updatedByName) ? `<div style="color:var(--muted);font-size:14px">👤 أضافها: ${esc(a.createdByName || "-")}${a.createdAt ? " • " + esc(a.createdAt) : ""} — آخر تعديل: ${esc(a.updatedByName || "-")}${a.updatedAt ? " • " + esc(a.updatedAt) : ""}</div>` : ""}
       ${a.photo ? `<img src="${esc(a.photo)}" alt="">` : ""}
       ${a.video ? `<video controls preload="metadata" src="${esc(a.video)}"></video>` : ""}
       <div>
@@ -239,11 +383,44 @@ function renderList(){
           ? `<button class="btn wa" onclick="setState(${a.id},{rented:false,visible:true})">↩️ فضيت — إظهارها متاحة</button>`
           : `<button class="btn gold" onclick="setState(${a.id},{rented:true})">✅ تم التأجير</button>
              <button class="btn" onclick="setState(${a.id},{visible:${a.visible ? "false" : "true"}})">${a.visible ? "🙈 إخفاء" : "👁️ إظهار"}</button>`}
-        <button class="btn danger" onclick="deleteApt(${a.id})">🗑️ حذف نهائي</button>
+        <button class="btn danger" onclick="deleteApt(${a.id})">🗑️ حذف (للأرشيف)</button>
       </div>
     </article>`).join("")
     : "<p>لا توجد شقق مطابقة. أضف أول شقة من النموذج فوق.</p>";
+  const arch = apartments.filter(a => a.archived);
+  $("archiveList").innerHTML = arch.length ? arch.map(a => `
+    <article class="apt">
+      <h3>${esc(a.title)} ${a.code ? "• رقم "+esc(a.code) : ""}</h3>
+      <span class="badge b-hidden">في الأرشيف — مخفية من الموقع</span>
+      <div>📍 ${esc(a.district)} • ${esc(a.type)} • <b>${Number(a.price||0).toLocaleString("ar-SA")} ريال ${esc(a.period)}</b></div>
+      <div style="color:var(--muted);font-size:14px">👤 حذفها: ${esc(a.archivedByName || "-")}${a.archivedAt ? " • " + esc(a.archivedAt) : ""}</div>
+      <div style="font-weight:700">${archiveRetentionDays && a.purgeAt
+        ? "⏳ سيُحذف نهائيًا تلقائيًا بتاريخ " + esc(a.purgeAt) + " (متبقي " + a.purgeInDays + " يوم) — الاسترجاع قبلها يلغي الحذف"
+        : "⏳ بدون حذف تلقائي — يبقى في الأرشيف لحد الحذف النهائي اليدوي"}</div>
+      ${a.photo ? `<img src="${esc(a.photo)}" alt="">` : ""}
+      ${a.video ? `<video controls preload="metadata" src="${esc(a.video)}"></video>` : ""}
+      <div>
+        <button class="btn wa" onclick="restoreApt(${a.id})">↩️ استرجاع</button>
+        <button class="btn danger" onclick="deleteForever(${a.id})">🗑️ حذف نهائي من الأرشيف</button>
+      </div>
+    </article>`).join("") : "<p>الأرشيف فاضي.</p>";
 }
+window.restoreApt = async id => {
+  try { await api(`/api/admin/apartments/${id}/state`, {method:"POST", body:{archived:false}});
+    showMsg("تم استرجاع الشقة من الأرشيف كما كانت ✅"); loadApartments();
+    if (me && me.role === "owner") loadActivity(); }
+  catch(e) { showMsg(e.message, false); }
+};
+window.deleteForever = async id => {
+  const a = apartments.find(x => x.id === id);
+  const word = prompt(`حذف نهائي للشقة «${a ? a.title : id}» من قاعدة البيانات والتخزين، ولا يمكن التراجع ولا الاسترجاع بعدها.\nللتأكيد اكتب: حذف نهائي`);
+  if (word === null) return;
+  if (word.trim() !== "حذف نهائي") return showMsg("لم يتم الحذف: كلمة التأكيد غير صحيحة.", false);
+  try { await api(`/api/admin/apartments/${id}?permanent=1`, {method:"DELETE"});
+    showMsg("تم الحذف النهائي ومسح ملف الفيديو من التخزين لتحرير المساحة ✅"); loadApartments();
+    if (me && me.role === "owner") loadActivity(); }
+  catch(e) { showMsg(e.message, false); }
+};
 $("search").addEventListener("input", renderList);
 $("filterState").addEventListener("change", renderList);
 
@@ -255,9 +432,9 @@ window.setState = async (id, state) => {
 };
 window.deleteApt = async id => {
   const a = apartments.find(x => x.id === id);
-  if (!confirm(`حذف نهائي للشقة «${a ? a.title : id}»؟ سيُحذف ملف الفيديو المرفوع من التخزين أيضًا ولا يمكن التراجع.`)) return;
+  if (!confirm(`حذف الشقة «${a ? a.title : id}»؟ هتختفي من الموقع فورًا وتنتقل للأرشيف ببياناتها وصورتها وفيديوها، وتقدر تسترجعها من الأرشيف لو بالخطأ.`)) return;
   try { await api(`/api/admin/apartments/${id}`, {method:"DELETE"});
-    showMsg("تم الحذف النهائي وحذف ملف الفيديو من التخزين لتحرير المساحة ✅"); loadApartments(); }
+    showMsg("تم الحذف ونقلها للأرشيف ✅ تقدر تسترجعها من قسم الأرشيف تحت."); loadApartments(); if (me && me.role === "owner") loadActivity(); }
   catch(e) { showMsg(e.message, false); }
 };
 window.editApt = id => {
@@ -368,7 +545,7 @@ $("aptForm").addEventListener("submit", async e => {
     if (id) await api(`/api/admin/apartments/${id}`, {method:"PUT", body:formData()});
     else await api("/api/admin/apartments", {method:"POST", body:formData()});
     showMsg("تم الحفظ والنشر فورًا على الموقع ✅");
-    resetForm(); loadApartments();
+    resetForm(); loadApartments(); if (me && me.role === "owner") loadActivity();
   } catch(err) { showMsg(err.message, false); }
 });
 function resetForm(){
