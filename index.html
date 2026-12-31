@@ -235,23 +235,36 @@
     footer{padding:28px 0}
   }
 
-  /* ===== لمسة 3D خفيفة ===== */
-  .pillars,.grid{perspective:1100px}
-  .card{transform-style:preserve-3d;will-change:transform;transition:transform .35s ease,box-shadow .35s ease}
-  .card .ic{transform:translateZ(28px)}
-  .card h3,.card h2{transform:translateZ(18px)}
-  .btn{box-shadow:0 6px 0 rgba(10,46,92,.28),0 14px 26px rgba(10,46,92,.22)}
-  .btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(10,46,92,.28),0 20px 34px rgba(10,46,92,.28)}
-  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(10,46,92,.28),0 8px 16px rgba(10,46,92,.22)}
-  .hero{transform-style:preserve-3d}
-  .hero .badge{transform:translateZ(30px)}
+  /* ===== لمسة 3D واضحة وخفيفة ===== */
+  .pillars,.grid,#apartments{perspective:900px}
+  .card{position:relative;transform-style:preserve-3d;will-change:transform;transition:transform .35s ease,box-shadow .35s ease;box-shadow:0 18px 0 -12px rgba(10,46,92,.16),0 28px 48px rgba(10,46,92,.24),inset 0 1px 0 rgba(255,255,255,.9)}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.34),transparent 42%,rgba(10,46,92,.07));opacity:.85}
+  .card .ic{transform:translateZ(46px);box-shadow:0 16px 26px rgba(10,46,92,.28);animation:float3d 3.6s ease-in-out infinite}
+  .card h3,.card h2{transform:translateZ(30px)}
+  .card p,.card .actions{transform:translateZ(16px)}
+  @keyframes float3d{0%,100%{transform:translateZ(46px) translateY(0) rotate(-1deg)}50%{transform:translateZ(58px) translateY(-7px) rotate(1.5deg)}}
+  .btn{box-shadow:0 8px 0 rgba(10,46,92,.30),0 20px 34px rgba(10,46,92,.28)}
+  .btn:hover{transform:translateY(-4px);box-shadow:0 12px 0 rgba(10,46,92,.30),0 28px 44px rgba(10,46,92,.32)}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(10,46,92,.30),0 10px 20px rgba(10,46,92,.24)}
+  .hero{transform-style:preserve-3d;perspective:900px}
+  .hero h1{text-shadow:0 2px 0 rgba(255,255,255,.65),0 5px 0 rgba(10,46,92,.14),0 14px 28px rgba(10,46,92,.30);animation:heroFloat 5s ease-in-out infinite}
+  .hero .badge{transform:translateZ(44px);box-shadow:0 14px 28px rgba(10,46,92,.26)}
+  @keyframes heroFloat{0%,100%{transform:perspective(800px) rotateX(0) translateY(0)}50%{transform:perspective(800px) rotateX(2.5deg) translateY(-6px)}}
+  .logo-card{animation:logoFloat 4.5s ease-in-out infinite;box-shadow:0 16px 32px rgba(10,46,92,.30)}
+  @keyframes logoFloat{0%,100%{transform:perspective(600px) rotateY(-4deg) translateY(0)}50%{transform:perspective(600px) rotateY(5deg) translateY(-6px)}}
   .brand img{transition:transform .4s ease}
-  .brand:hover img{transform:rotateY(-14deg) rotateX(6deg) scale(1.05)}
-  .reveal3d{opacity:0;transform:perspective(900px) rotateX(7deg) translateY(26px);transition:opacity .6s ease,transform .6s ease}
-  .reveal3d.in{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}
+  .brand:hover img{transform:rotateY(-18deg) rotateX(8deg) scale(1.07)}
+  #apartments{box-shadow:0 22px 0 -14px rgba(10,46,92,.16),0 34px 58px rgba(10,46,92,.26)}
+  .reveal3d{opacity:0;transform:perspective(850px) rotateX(15deg) translateY(52px) scale(.955);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.25,1)}
+  .reveal3d.in{opacity:1;transform:perspective(850px) rotateX(0) translateY(0) scale(1)}
+  @media (max-width:760px){
+    .card{box-shadow:0 16px 0 -10px rgba(10,46,92,.18),0 30px 52px rgba(10,46,92,.30),inset 0 1px 0 rgba(255,255,255,.95)}
+    .reveal3d{transform:perspective(750px) rotateX(18deg) translateY(64px) scale(.94)}
+  }
   @media (prefers-reduced-motion:reduce){
     .reveal3d{opacity:1;transform:none;transition:none}
     .card,.btn,.brand img{transition:none}
+    .card .ic,.hero h1,.logo-card{animation:none}
     html{scroll-behavior:auto}
   }
 </style>
@@ -433,19 +446,39 @@
     },{threshold:.12});
     targets.forEach(function(el){io.observe(el)});
   }
-  // ميلان 3D خفيف للبطاقات مع المؤشر (أجهزة بمؤشر دقيق فقط)
+  // ميلان 3D أوضح للبطاقات مع المؤشر (أجهزة بمؤشر دقيق فقط)
   if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
     document.querySelectorAll(".card").forEach(function(card){
       card.addEventListener("pointermove",function(ev){
         var r=card.getBoundingClientRect();
         var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
-        card.style.transform="rotateY("+(x*-7)+"deg) rotateX("+(y*7)+"deg) translateY(-4px)";
-        card.style.boxShadow="0 24px 44px rgba(10,46,92,.20)";
+        card.style.transform="perspective(850px) rotateY("+(x*-12)+"deg) rotateX("+(y*12)+"deg) translateY(-8px) scale(1.015)";
+        card.style.boxShadow="0 30px 58px rgba(10,46,92,.30)";
       });
       card.addEventListener("pointerleave",function(){
         card.style.transform="";card.style.boxShadow="";
       });
     });
+  }else{
+    // عمق واضح مع التمرير على الموبايل: البطاقة تميل حسب موضعها في الشاشة
+    var cards=[].slice.call(document.querySelectorAll(".card"));
+    var ticking=false;
+    function depth(){
+      ticking=false;
+      var vh=window.innerHeight||1;
+      cards.forEach(function(card){
+        if(!card.classList.contains("in")) return;
+        var r=card.getBoundingClientRect();
+        if(r.bottom<0||r.top>vh) return;
+        var p=((r.top+r.height/2)/vh-.5)*2; // -1 أعلى الشاشة .. 1 أسفلها
+        var rx=Math.max(-7,Math.min(7,p*-7));
+        card.style.transform="perspective(800px) rotateX("+rx.toFixed(2)+"deg) translateY("+(-Math.abs(p)*4).toFixed(1)+"px)";
+      });
+    }
+    function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(depth)}}
+    window.addEventListener("scroll",onScroll,{passive:true});
+    window.addEventListener("resize",onScroll,{passive:true});
+    setTimeout(depth,900);
   }
 })();
 </script>
