@@ -139,11 +139,11 @@ footer{text-align:center;color:var(--muted);padding:22px}
   </section>
 
   <section class="owner">
-    <h2 class="sec">📊 للمؤسسة: رفع بيانات الشقق بإكسل</h2>
-    <p>نزّل قالب الإكسل، عبّي بيانات الشقق، ثم ارفعه في صفحة الاستيراد للمعاينة والتجهيز قبل النشر.</p>
+    <h2 class="sec">🔐 للمؤسسة: إدارة الشقق</h2>
+    <p>أضف أو عدّل أو احذف الشقق وارفع الصور والفيديو والإكسل، وكل تغيير يظهر على الموقع فورًا.</p>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <a class="btn" style="display:inline-block;flex:none;padding:11px 28px" href="import.html">فتح صفحة رفع بيانات الشقق</a>
-      <a class="btn" style="display:inline-block;flex:none;padding:11px 28px" href="import.html#template">تنزيل قالب الإكسل</a>
+      <a class="btn" style="display:inline-block;flex:none;padding:11px 28px" href="admin.html">فتح إدارة الشقق</a>
+      <a class="btn" style="display:inline-block;flex:none;padding:11px 28px" href="admin.html">رفع إكسل وتنزيل القالب من الإدارة</a>
     </div>
   </section>
 
@@ -158,15 +158,9 @@ footer{text-align:center;color:var(--muted);padding:22px}
 <footer>مؤسسة تميز الإنجاز للمقاولات والعقارات – الأحساء، حي المحاسن الثاني، المملكة العربية السعودية</footer>
 
 <script>
-/*
-  قائمة الشقق: أضف كل شقة كعنصر هنا.
-  مثال:
-  {code:"101", title:"شقة عوائل في حي المحاسن", district:"المحاسن", type:"عوائل",
-   rooms:3, halls:1, baths:2, kitchen:1, floor:"الدور الثاني", elevator:true,
-   furnished:false, price:18000, period:"سنوي", date:"2026-12-31",
-   photo:"رابط صورة", video:"رابط فيديو", details:"وصف إضافي"}
-*/
-const LISTINGS = [];
+/* الشقق تُقرأ مباشرة من قاعدة بيانات المؤسسة، فتظهر الإضافة والتعديل والحذف والتأجير فورًا. */
+const API = "https://tamiz-apartments-api.almaraivet.workers.dev";
+let LISTINGS = [];
 
 const WA_SALEH = "966581138888";
 const WA_TALAL = "966505998880";
@@ -233,7 +227,18 @@ function render(){
 }
 ['fSearch','fType','fRooms','fFurnished','fElevator','fMax','fSort']
   .forEach(id => $(id).addEventListener('input', render));
-render();
+count.textContent = 'جارٍ تحميل الشقق المتاحة…';
+fetch(API + '/api/apartments')
+  .then(r => { if (!r.ok) throw new Error('api'); return r.json(); })
+  .then(data => { LISTINGS = data.apartments || []; render(); })
+  .catch(() => {
+    count.textContent = '';
+    empty.hidden = false;
+    empty.innerHTML = '<h2 class="sec">تعذر تحميل الشقق حاليًا</h2>' +
+      '<p>حاول تحديث الصفحة بعد قليل، أو تواصل معنا مباشرة: ' +
+      'صالح عايد الدوسري <a href="https://wa.me/966581138888">0581138888</a> • ' +
+      'طلال ابراهيم السنين <a href="https://wa.me/966505998880">0505998880</a></p>';
+  });
 
 document.getElementById('alertForm').addEventListener('submit', e => {
   e.preventDefault();
