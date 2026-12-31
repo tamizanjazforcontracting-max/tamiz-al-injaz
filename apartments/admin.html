@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>إدارة الشقق | مؤسسة تميز الإنجاز للمقاولات والعقارات</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/svg+xml" href="../logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--teal:#1054a5;--teal2:#237bab;--ink:#10283f;--muted:#5b7488;--bg:#f2f8fb;--card:#fff;--line:#d7e7f2;--wa:#22b358;--err:#b3261e;--gold:#c9971c}
+*{box-sizing:border-box}body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+header{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:26px 18px 20px;text-align:center}
+header a{color:#d6ecff;text-decoration:none;font-weight:600}
+h1{font-family:Cairo,sans-serif;font-size:clamp(23px,5vw,34px);margin:8px 0 4px}
+.wrap{max-width:980px;margin:auto;padding:18px 14px 52px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+h2{font-family:Cairo,sans-serif;color:var(--teal);margin-top:0}
+label{font-size:13px;color:var(--muted);font-weight:700;display:block;margin-top:8px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.btn{display:inline-block;text-align:center;text-decoration:none;font-weight:800;padding:10px 22px;border-radius:12px;border:1px solid var(--line);color:var(--teal);background:#fff;cursor:pointer;font:inherit;margin:3px}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.danger{background:var(--err);border-color:var(--err);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn:disabled{opacity:.45}
+.msg{border-radius:14px;padding:12px 16px;font-weight:700;margin:12px 0;display:none}
+.msg.ok{display:block;background:#e7f6ec;border:1px solid #bfe6cc;color:#147a3c}
+.msg.err{display:block;background:#fdf0ef;border:1px solid #f3c6c2;color:var(--err)}
+.apt{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:#fff}
+.apt h3{font-family:Cairo,sans-serif;margin:0 0 4px;color:var(--teal)}
+.badge{display:inline-block;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:800;margin-inline-end:6px}
+.b-live{background:#e7f6ec;color:#147a3c}.b-hidden{background:#eee;color:#666}.b-rented{background:#fdf0ef;color:var(--err)}
+.apt img,.apt video{max-width:100%;max-height:220px;border-radius:12px;display:block;margin:8px 0}
+progress{width:100%;height:18px}
+.note{background:#fff8e6;border:1px solid #f0dc9a;border-radius:14px;padding:12px 16px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:7px;text-align:right}
+.scroll{overflow-x:auto}
+footer{text-align:center;color:var(--muted);padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">🏠 جميع الشقق المتاحة للإيجار</a>
+  <h1>🔐 إدارة الشقق</h1>
+  <p>أي إضافة أو تعديل أو حذف أو «تم التأجير» يظهر على الموقع فورًا لكل الزوار.</p>
+</header>
+
+<main class="wrap">
+  <div class="msg" id="msg"></div>
+
+  <section class="box" id="authBox">
+    <h2 id="authTitle">تسجيل الدخول</h2>
+    <p id="authHint"></p>
+    <form id="authForm">
+      <label for="username">اسم المستخدم (إنجليزي)</label>
+      <input id="username" autocomplete="username" required />
+      <label for="password">كلمة المرور (8 أحرف على الأقل)</label>
+      <input id="password" type="password" autocomplete="current-password" required />
+      <div id="setupTokenWrap" hidden>
+        <label for="setupToken">رمز الإعداد</label>
+        <input id="setupToken" />
+      </div>
+      <p><button class="btn wa" type="submit" id="authBtn">دخول</button></p>
+    </form>
+  </section>
+
+  <div id="adminArea" hidden>
+    <section class="box">
+      <h2>👋 مرحبًا <span id="who"></span></h2>
+      <a class="btn" href="./" target="_blank" rel="noopener">فتح صفحة الشقق العامة</a>
+      <button class="btn" id="exportBtn" type="button">⬇️ تصدير الشقق CSV</button>
+      <button class="btn" id="logoutBtn" type="button">تسجيل الخروج</button>
+      <div class="note" style="margin-top:12px">
+        الفرق مهم: <b>«تم التأجير»</b> يخفي الشقة من الموقع فورًا ويبقي بياناتها هنا لإعادة إظهارها لو فضيت.
+        <b>«حذف نهائي»</b> يمسح الشقة وملف الفيديو المرفوع من التخزين نهائيًا لتحرير المساحة، ولا يمكن التراجع عنه.
+      </div>
+    </section>
+
+    <section class="box">
+      <h2 id="formTitle">➕ إضافة شقة جديدة</h2>
+      <form id="aptForm">
+        <input type="hidden" id="fId" />
+        <div class="grid2">
+          <div><label for="fCode">كود الشقة</label><input id="fCode" placeholder="مثال: 101" /></div>
+          <div><label for="fTitle">العنوان *</label><input id="fTitle" required placeholder="شقة عوائل في حي المحاسن" /></div>
+          <div><label for="fDistrict">الحي</label><input id="fDistrict" placeholder="المحاسن" /></div>
+          <div><label for="fType">نوع السكن</label><select id="fType"><option>عوائل</option><option>عزاب</option></select></div>
+          <div><label for="fRooms">غرف</label><input id="fRooms" type="number" min="0" /></div>
+          <div><label for="fHalls">صالات</label><input id="fHalls" type="number" min="0" /></div>
+          <div><label for="fBaths">حمامات</label><input id="fBaths" type="number" min="0" /></div>
+          <div><label for="fKitchen">مطبخ</label><input id="fKitchen" type="number" min="0" /></div>
+          <div><label for="fFloor">الدور</label><input id="fFloor" placeholder="الدور الثاني" /></div>
+          <div><label for="fElevator">مصعد</label><select id="fElevator"><option value="">غير محدد</option><option value="1">يوجد</option><option value="0">بدون</option></select></div>
+          <div><label for="fFurnished">مفروشة</label><select id="fFurnished"><option value="">غير محدد</option><option value="1">مفروشة</option><option value="0">غير مفروشة</option></select></div>
+          <div><label for="fPrice">السعر (ريال)</label><input id="fPrice" type="number" min="0" /></div>
+          <div><label for="fPeriod">الفترة</label><select id="fPeriod"><option>سنوي</option><option>شهري</option></select></div>
+          <div><label for="fDate">تاريخ الإضافة</label><input id="fDate" type="date" /></div>
+        </div>
+
+        <label for="photoFile">📷 صورة الشقة من الهاتف (كاميرا أو معرض)</label>
+        <input id="photoFile" type="file" accept="image/*" />
+        <img id="photoPreview" alt="" style="max-width:100%;max-height:220px;border-radius:12px;display:none;margin-top:8px" />
+        <label for="fPhoto">أو رابط صورة بديل</label>
+        <input id="fPhoto" placeholder="https://..." />
+
+        <label for="videoFile">🎥 رفع فيديو الشقة من الهاتف (كاميرا أو معرض) — الحد الأقصى 20 ميجابايت، الفيديو القصير المضغوط هو المناسب</label>
+        <input id="videoFile" type="file" accept="video/*" />
+        <progress id="videoProgress" value="0" max="100" hidden></progress>
+        <p id="videoStatus" style="font-weight:700"></p>
+        <video id="videoPreview" controls style="max-width:100%;max-height:260px;border-radius:12px;display:none;margin-top:8px"></video>
+        <p><button class="btn danger" id="removeVideoBtn" type="button" hidden>🗑️ حذف الفيديو المرفوع</button></p>
+        <label for="fVideo">أو رابط فيديو بديل</label>
+        <input id="fVideo" placeholder="https://..." />
+
+        <label for="fDetails">تفاصيل / شروط</label>
+        <textarea id="fDetails" rows="3"></textarea>
+        <div class="grid2">
+          <div><label for="fVisible">الظهور على الموقع</label><select id="fVisible"><option value="1">ظاهرة</option><option value="0">مخفية</option></select></div>
+          <div><label for="fRented">حالة التأجير</label><select id="fRented"><option value="0">متاحة</option><option value="1">تم التأجير</option></select></div>
+        </div>
+        <p>
+          <button class="btn wa" type="submit" id="saveBtn">💾 حفظ ونشر فورًا</button>
+          <button class="btn" type="button" id="resetBtn">تفريغ النموذج</button>
+        </p>
+      </form>
+    </section>
+
+    <section class="box">
+      <h2>📊 رفع بيانات الشقق بإكسل (ينشر فورًا)</h2>
+      <ol>
+        <li>نزّل قالب الإكسل وعبّيه (احذف صف المثال، كل شقة في صف).</li>
+        <li>ارفع الملف هنا، راجع المعاينة والأخطاء، ثم اضغط «تطبيق ونشر فورًا».</li>
+        <li>الشقة بنفس الكود تُحدّث، والجديدة تُضاف، والخلايا الفارغة لا تمسح البيانات الموجودة.</li>
+      </ol>
+      <button class="btn" id="dlTemplate" type="button">⬇️ تنزيل قالب الإكسل</button>
+      <label for="excelFile">ملف الإكسل (xlsx) أو CSV</label>
+      <input id="excelFile" type="file" accept=".xlsx,.xls,.csv" />
+      <div id="excelStatus" style="margin-top:10px"></div>
+      <div class="scroll" id="excelPreview"></div>
+      <p><button class="btn wa" id="applyExcel" type="button" disabled>✅ تطبيق ونشر فورًا</button></p>
+    </section>
+
+    <section class="box">
+      <h2>🏠 الشقق المسجلة</h2>
+      <div class="grid2">
+        <div><label for="search">بحث بالعنوان أو الحي أو الكود</label><input id="search" type="search" /></div>
+        <div><label for="filterState">الحالة</label><select id="filterState">
+          <option value="">الكل</option><option value="live">ظاهرة ومتاحة</option>
+          <option value="hidden">مخفية</option><option value="rented">تم التأجير</option></select></div>
+      </div>
+      <div id="list"></div>
+    </section>
+  </div>
+</main>
+
+<footer>مؤسسة تميز الإنجاز للمقاولات والعقارات – الأحساء - محاسن - مقابل صالة مذهلة للحفلات • رخصة فال: 1200010606</footer>
+
+<script>
+const API = "https://tamiz-apartments-api.almaraivet.workers.dev";
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem("tamizAdminToken") || "";
+let apartments = [], excelRows = [], uploadedVideoUrl = "";
+
+function showMsg(text, ok=true){
+  const m = $("msg"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "err");
+  m.scrollIntoView({behavior:"smooth", block:"center"});
+}
+async function api(path, opts={}){
+  const r = await fetch(API + path, {method: opts.method || "GET",
+    headers: {"Content-Type":"application/json", ...(token ? {Authorization:"Bearer "+token} : {})},
+    body: opts.body ? JSON.stringify(opts.body) : undefined});
+  const data = await r.json().catch(()=>({}));
+  if (!r.ok) throw new Error(data.error || "حدث خطأ، حاول مرة أخرى");
+  return data;
+}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---------- auth ----------
+let setupNeeded = false;
+async function initAuth(){
+  try {
+    const st = await api("/api/admin/status");
+    setupNeeded = st.setupNeeded;
+    if (setupNeeded) {
+      $("authTitle").textContent = "إنشاء حساب الإدارة لأول مرة";
+      $("authHint").textContent = "اختر اسم مستخدم وكلمة مرور واحفظهما عندك في مكان آمن. لا ترسلهما في أي محادثة. بعد الإنشاء ستُفتح الإدارة مباشرة.";
+      $("authBtn").textContent = "إنشاء الحساب والدخول";
+      $("setupTokenWrap").hidden = !st.setupTokenRequired;
+    } else {
+      $("authHint").textContent = "ادخل باسم المستخدم وكلمة المرور الخاصين بالإدارة.";
+    }
+  } catch(e) { showMsg("تعذر الاتصال بخادم الإدارة: " + e.message, false); }
+  if (token) { try { const me = await api("/api/admin/me"); enterAdmin(me.username); } catch(e) { token=""; sessionStorage.removeItem("tamizAdminToken"); } }
+}
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    const body = {username: $("username").value.trim(), password: $("password").value, setupToken: $("setupToken").value.trim()};
+    const r = await api(setupNeeded ? "/api/admin/setup" : "/api/admin/login", {method:"POST", body});
+    token = r.token; sessionStorage.setItem("tamizAdminToken", token);
+    enterAdmin(r.username);
+    showMsg(setupNeeded ? "تم إنشاء حساب الإدارة ✅ احفظ بيانات الدخول عندك." : "تم تسجيل الدخول ✅");
+  } catch(err) { showMsg(err.message, false); }
+});
+function enterAdmin(username){
+  $("authBox").hidden = true; $("adminArea").hidden = false; $("who").textContent = username;
+  loadApartments();
+}
+$("logoutBtn").addEventListener("click", async () => {
+  try { await api("/api/admin/logout", {method:"POST"}); } catch(e) {}
+  token = ""; sessionStorage.removeItem("tamizAdminToken"); location.reload();
+});
+
+// ---------- list ----------
+async function loadApartments(){
+  try { apartments = (await api("/api/admin/apartments")).apartments; renderList(); }
+  catch(e) { showMsg(e.message, false); }
+}
+function renderList(){
+  const q = $("search").value.trim(), st = $("filterState").value;
+  const list = apartments.filter(a =>
+    (!q || (a.title+" "+a.district+" "+a.code).includes(q)) &&
+    (!st || (st==="live" && a.visible && !a.rented) || (st==="hidden" && !a.visible && !a.rented) || (st==="rented" && a.rented)));
+  $("list").innerHTML = list.length ? list.map(a => `
+    <article class="apt">
+      <h3>${esc(a.title)} ${a.code ? "• رقم "+esc(a.code) : ""}</h3>
+      ${a.rented ? '<span class="badge b-rented">تم التأجير — مخفية من الموقع</span>'
+        : a.visible ? '<span class="badge b-live">ظاهرة على الموقع</span>' : '<span class="badge b-hidden">مخفية</span>'}
+      <div>📍 ${esc(a.district)} • ${esc(a.type)} • ${a.rooms ?? "-"} غرف • <b>${Number(a.price||0).toLocaleString("ar-SA")} ريال ${esc(a.period)}</b></div>
+      ${a.photo ? `<img src="${esc(a.photo)}" alt="">` : ""}
+      ${a.video ? `<video controls preload="metadata" src="${esc(a.video)}"></video>` : ""}
+      <div>
+        <button class="btn" onclick="editApt(${a.id})">✏️ تعديل</button>
+        ${a.rented
+          ? `<button class="btn wa" onclick="setState(${a.id},{rented:false,visible:true})">↩️ فضيت — إظهارها متاحة</button>`
+          : `<button class="btn gold" onclick="setState(${a.id},{rented:true})">✅ تم التأجير</button>
+             <button class="btn" onclick="setState(${a.id},{visible:${a.visible ? "false" : "true"}})">${a.visible ? "🙈 إخفاء" : "👁️ إظهار"}</button>`}
+        <button class="btn danger" onclick="deleteApt(${a.id})">🗑️ حذف نهائي</button>
+      </div>
+    </article>`).join("")
+    : "<p>لا توجد شقق مطابقة. أضف أول شقة من النموذج فوق.</p>";
+}
+$("search").addEventListener("input", renderList);
+$("filterState").addEventListener("change", renderList);
+
+window.setState = async (id, state) => {
+  try { await api(`/api/admin/apartments/${id}/state`, {method:"POST", body:state});
+    showMsg(state.rented ? "تم تعليمها «تم التأجير» واختفت من الموقع فورًا، وبياناتها باقية هنا." : "تم التحديث ونُشر فورًا ✅");
+    loadApartments(); }
+  catch(e) { showMsg(e.message, false); }
+};
+window.deleteApt = async id => {
+  const a = apartments.find(x => x.id === id);
+  if (!confirm(`حذف نهائي للشقة «${a ? a.title : id}»؟ سيُحذف ملف الفيديو المرفوع من التخزين أيضًا ولا يمكن التراجع.`)) return;
+  try { await api(`/api/admin/apartments/${id}`, {method:"DELETE"});
+    showMsg("تم الحذف النهائي وحذف ملف الفيديو من التخزين لتحرير المساحة ✅"); loadApartments(); }
+  catch(e) { showMsg(e.message, false); }
+};
+window.editApt = id => {
+  const a = apartments.find(x => x.id === id); if (!a) return;
+  $("fId").value = a.id; $("fCode").value = a.code||""; $("fTitle").value = a.title;
+  $("fDistrict").value = a.district||""; $("fType").value = a.type||"عوائل";
+  $("fRooms").value = a.rooms ?? ""; $("fHalls").value = a.halls ?? "";
+  $("fBaths").value = a.baths ?? ""; $("fKitchen").value = a.kitchen ?? "";
+  $("fFloor").value = a.floor||"";
+  $("fElevator").value = a.elevator === undefined ? "" : a.elevator ? "1" : "0";
+  $("fFurnished").value = a.furnished === undefined ? "" : a.furnished ? "1" : "0";
+  $("fPrice").value = a.price||""; $("fPeriod").value = a.period||"سنوي";
+  $("fDate").value = a.date||""; $("fDetails").value = a.details||"";
+  $("fVisible").value = a.visible ? "1" : "0"; $("fRented").value = a.rented ? "1" : "0";
+  const isData = String(a.photo||"").startsWith("data:");
+  $("fPhoto").value = isData ? "" : (a.photo||"");
+  $("photoPreview").src = a.photo||""; $("photoPreview").style.display = a.photo ? "block" : "none";
+  photoDataUrl = isData ? a.photo : "";
+  const isUploaded = String(a.video||"").includes("/media/");
+  uploadedVideoUrl = isUploaded ? a.video : "";
+  $("fVideo").value = isUploaded ? "" : (a.video||"");
+  $("videoPreview").src = a.video||""; $("videoPreview").style.display = a.video ? "block" : "none";
+  $("removeVideoBtn").hidden = !isUploaded;
+  $("videoStatus").textContent = isUploaded ? "يوجد فيديو مرفوع حاليًا." : "";
+  $("formTitle").textContent = "✏️ تعديل شقة: " + a.title;
+  $("aptForm").scrollIntoView({behavior:"smooth"});
+};
+
+// ---------- photo (compress) ----------
+let photoDataUrl = "";
+$("photoFile").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width*scale); canvas.height = Math.round(img.height*scale);
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    photoDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+    $("photoPreview").src = photoDataUrl; $("photoPreview").style.display = "block";
+    URL.revokeObjectURL(img.src);
+  };
+  img.src = URL.createObjectURL(file);
+});
+
+// ---------- video upload with progress ----------
+$("videoFile").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  const MAX = 20*1024*1024;
+  if (file.size > MAX) {
+    showMsg(`حجم الفيديو ${(file.size/1048576).toFixed(1)} ميجابايت، والحد الأقصى 20 ميجابايت. صوّر فيديو أقصر أو قلّل جودة الكاميرا.`, false);
+    e.target.value = ""; return;
+  }
+  $("videoPreview").src = URL.createObjectURL(file); $("videoPreview").style.display = "block";
+  const ext = (file.name.split(".").pop() || "mp4").toLowerCase();
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", `${API}/api/admin/upload-video?ext=${encodeURIComponent(ext)}`);
+  xhr.setRequestHeader("Content-Type", file.type || "video/mp4");
+  xhr.setRequestHeader("Authorization", "Bearer " + token);
+  const bar = $("videoProgress"); bar.hidden = false; bar.value = 0;
+  $("videoStatus").textContent = "جارٍ رفع الفيديو…";
+  xhr.upload.onprogress = ev => { if (ev.lengthComputable) bar.value = Math.round(ev.loaded/ev.total*100); };
+  xhr.onload = () => {
+    bar.hidden = true;
+    try {
+      const data = JSON.parse(xhr.responseText);
+      if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
+        uploadedVideoUrl = data.url;
+        $("videoStatus").textContent = "تم رفع الفيديو ✅ احفظ الشقة ليظهر على الموقع.";
+        $("removeVideoBtn").hidden = false;
+      } else throw new Error(data.error || "فشل الرفع");
+    } catch(err) { $("videoStatus").textContent = ""; showMsg(err.message, false); }
+  };
+  xhr.onerror = () => { bar.hidden = true; showMsg("فشل رفع الفيديو، تحقق من الاتصال وحاول مرة أخرى.", false); };
+  xhr.send(file);
+});
+$("removeVideoBtn").addEventListener("click", async () => {
+  if (!uploadedVideoUrl) return;
+  if (!confirm("حذف الفيديو المرفوع من التخزين نهائيًا؟")) return;
+  try {
+    const key = decodeURIComponent(uploadedVideoUrl.split("/media/")[1] || "");
+    await api("/api/admin/media/" + encodeURIComponent(key), {method:"DELETE"});
+    uploadedVideoUrl = ""; $("videoPreview").removeAttribute("src"); $("videoPreview").style.display = "none";
+    $("removeVideoBtn").hidden = true; $("videoStatus").textContent = "تم حذف الفيديو. احفظ الشقة لتثبيت الحذف على الموقع.";
+  } catch(e) { showMsg(e.message, false); }
+});
+
+// ---------- save ----------
+function formData(){
+  const numOrUndef = id => $(id).value === "" ? undefined : Number($(id).value);
+  return {
+    code: $("fCode").value.trim(), title: $("fTitle").value.trim(), district: $("fDistrict").value.trim(),
+    type: $("fType").value, rooms: numOrUndef("fRooms"), halls: numOrUndef("fHalls"),
+    baths: numOrUndef("fBaths"), kitchen: numOrUndef("fKitchen"), floor: $("fFloor").value.trim(),
+    elevator: $("fElevator").value === "" ? undefined : $("fElevator").value === "1",
+    furnished: $("fFurnished").value === "" ? undefined : $("fFurnished").value === "1",
+    price: Number($("fPrice").value) || 0, period: $("fPeriod").value, date: $("fDate").value,
+    photo: photoDataUrl || $("fPhoto").value.trim(),
+    video: uploadedVideoUrl || $("fVideo").value.trim(),
+    details: $("fDetails").value.trim(),
+    visible: $("fVisible").value === "1", rented: $("fRented").value === "1"
+  };
+}
+$("aptForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = $("fId").value;
+  try {
+    if (id) await api(`/api/admin/apartments/${id}`, {method:"PUT", body:formData()});
+    else await api("/api/admin/apartments", {method:"POST", body:formData()});
+    showMsg("تم الحفظ والنشر فورًا على الموقع ✅");
+    resetForm(); loadApartments();
+  } catch(err) { showMsg(err.message, false); }
+});
+function resetForm(){
+  $("aptForm").reset(); $("fId").value = ""; photoDataUrl = ""; uploadedVideoUrl = "";
+  $("photoPreview").style.display = "none"; $("videoPreview").style.display = "none";
+  $("videoPreview").removeAttribute("src"); $("removeVideoBtn").hidden = true;
+  $("videoStatus").textContent = ""; $("formTitle").textContent = "➕ إضافة شقة جديدة";
+  $("fDate").value = new Date().toISOString().slice(0,10);
+}
+$("resetBtn").addEventListener("click", resetForm);
+$("fDate").value = new Date().toISOString().slice(0,10);
+
+// ---------- excel ----------
+const HEADERS = ["كود","عنوان","حي","عوائل/عزاب","غرف","صالات","حمامات","مطبخ","دور","مصعد","مفروشة","سعر","سنوي/شهري","تاريخ الإضافة","رابط صورة","رابط فيديو","تفاصيل/شروط"];
+$("dlTemplate").addEventListener("click", () => {
+  if (typeof XLSX === "undefined") return showMsg("تعذر تحميل مكتبة الإكسل، تحقق من الاتصال.", false);
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet([HEADERS,
+    ["مثال — احذفه","شقة عوائل في حي المحاسن","المحاسن","عوائل",3,1,2,1,"الدور الثاني","نعم","لا",18000,"سنوي","2026-12-31","","","مثال فقط — احذف هذا الصف"]]);
+  ws["!cols"] = HEADERS.map(()=>({wch:16}));
+  XLSX.utils.book_append_sheet(wb, ws, "الشقق");
+  const ws2 = XLSX.utils.aoa_to_sheet([
+    ["طريقة رفع بيانات الشقق — مؤسسة تميز الإنجاز"],
+    ["1","احذف صف «مثال — احذفه» واكتب كل شقة في صف. الأعمدة المهمة: العنوان، الحي، السعر."],
+    ["2","عوائل/عزاب: عوائل أو عزاب. مصعد ومفروشة: نعم أو لا. سنوي/شهري: سنوي أو شهري."],
+    ["3","ارفع الملف في صفحة إدارة الشقق، راجع المعاينة، ثم «تطبيق ونشر فورًا»."],
+    ["4","نفس الكود يحدّث الشقة، والخلايا الفارغة لا تمسح البيانات الموجودة."]]);
+  ws2["!cols"] = [{wch:8},{wch:110}];
+  XLSX.utils.book_append_sheet(wb, ws2, "طريقة الرفع");
+  XLSX.writeFile(wb, "قالب-بيانات-الشقق.xlsx");
+});
+const yesNo = v => { const s = String(v??"").trim().toLowerCase();
+  if (["نعم","يوجد","yes","true","1"].includes(s)) return true;
+  if (["لا","بدون","no","false","0"].includes(s)) return false; return undefined; };
+const numV = v => { const n = Number(String(v??"").replace(/[^\d.]/g,"")); return isNaN(n) || String(v).trim()==="" ? undefined : n; };
+$("excelFile").addEventListener("change", async e => {
+  const file = e.target.files[0]; excelRows = []; $("applyExcel").disabled = true;
+  $("excelPreview").innerHTML = ""; $("excelStatus").innerHTML = "";
+  if (!file) return;
+  if (typeof XLSX === "undefined") return showMsg("تعذر تحميل مكتبة الإكسل، تحقق من الاتصال.", false);
+  try {
+    const wb = XLSX.read(await file.arrayBuffer(), {type:"array", cellDates:true});
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {defval:""});
+    const errors = [];
+    rows.forEach((r, i) => {
+      const l = {code:String(r["كود"]||"").trim(), title:String(r["عنوان"]||"").trim(),
+        district:String(r["حي"]||"").trim(), type:String(r["عوائل/عزاب"]||"").trim(),
+        rooms:numV(r["غرف"]), halls:numV(r["صالات"]), baths:numV(r["حمامات"]), kitchen:numV(r["مطبخ"]),
+        floor:String(r["دور"]||"").trim(), elevator:yesNo(r["مصعد"]), furnished:yesNo(r["مفروشة"]),
+        price:numV(r["سعر"]), period:String(r["سنوي/شهري"]||"").trim(),
+        date:String(r["تاريخ الإضافة"]||"").trim(), photo:String(r["رابط صورة"]||"").trim(),
+        video:String(r["رابط فيديو"]||"").trim(), details:String(r["تفاصيل/شروط"]||"").trim()};
+      Object.keys(l).forEach(k => { if (l[k] === "" || l[k] === undefined) delete l[k]; });
+      if (!Object.keys(l).length) return;
+      if (String(l.code||"").includes("مثال") || String(l.title||"").includes("مثال")) { errors.push(`الصف ${i+2}: صف المثال ما زال موجودًا — احذفه.`); return; }
+      const existing = l.code && apartments.some(a => a.code === l.code);
+      if (!existing && !l.title) { errors.push(`الصف ${i+2}: العنوان ناقص لشقة جديدة.`); return; }
+      excelRows.push(l);
+    });
+    let html = "";
+    if (errors.length) html += `<div class="msg err" style="display:block">⚠️ ${errors.map(esc).join("<br>")}</div>`;
+    if (excelRows.length) {
+      html += `<div class="msg ok" style="display:block">✅ جاهز للنشر: ${excelRows.length} صف. راجع المعاينة ثم اضغط «تطبيق ونشر فورًا».</div>`;
+      $("excelPreview").innerHTML = `<table><thead><tr><th>كود</th><th>عنوان</th><th>حي</th><th>سعر</th></tr></thead><tbody>${
+        excelRows.map(l=>`<tr><td>${esc(l.code||"")}</td><td>${esc(l.title||"(تحديث)")}</td><td>${esc(l.district||"")}</td><td>${l.price ?? ""}</td></tr>`).join("")}</tbody></table>`;
+      $("applyExcel").disabled = false;
+    }
+    $("excelStatus").innerHTML = html || '<div class="msg err" style="display:block">لم يتم العثور على شقق في الملف.</div>';
+  } catch(err) { showMsg("تعذرت قراءة الملف. تأكد أنه إكسل xlsx أو CSV سليم.", false); }
+});
+$("applyExcel").addEventListener("click", async () => {
+  try {
+    const r = await api("/api/admin/import", {method:"POST", body:{rows:excelRows}});
+    showMsg(`تم النشر فورًا ✅ أُضيف ${r.added} وحُدّث ${r.updated}${r.errors.length ? " — أخطاء: " + r.errors.join("؛ ") : ""}`, !r.errors.length);
+    excelRows = []; $("applyExcel").disabled = true; loadApartments();
+  } catch(e) { showMsg(e.message, false); }
+});
+
+// ---------- export ----------
+$("exportBtn").addEventListener("click", async () => {
+  try {
+    const r = await fetch(API + "/api/admin/export.csv", {headers:{Authorization:"Bearer "+token}});
+    if (!r.ok) throw new Error("تعذر التصدير");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(await r.blob()); a.download = "شقق-تميز-الإنجاز.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch(e) { showMsg(e.message, false); }
+});
+
+initAuth();
+</script>
+</body>
+</html>
